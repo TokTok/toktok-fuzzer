@@ -1,0 +1,1271 @@
+_ZN3tox4test15NetworkUniverseC2Ev:
+   48|     23|NetworkUniverse::NetworkUniverse() { }
+_ZN3tox4test15NetworkUniverseD2Ev:
+   49|     23|NetworkUniverse::~NetworkUniverse() { }
+
+_ZNK3tox4test9Fuzz_Data4sizeEv:
+  101|    164|    std::size_t size() const { return size_; }
+_ZN3tox4test9Fuzz_Data7consumeEPKcm:
+  107|     50|    {
+  108|     50|        if (count > size_)
+  ------------------
+  |  Branch (108:13): [True: 0, False: 50]
+  ------------------
+  109|      0|            return nullptr;
+  110|     50|        const uint8_t *_Nonnull val = data_;
+  111|     50|        if (FUZZ_DEBUG) {
+  ------------------
+  |  Branch (111:13): [Folded, False: 50]
+  ------------------
+  112|      0|            if (count == 1) {
+  ------------------
+  |  Branch (112:17): [True: 0, False: 0]
+  ------------------
+  113|      0|                std::printf("consume@%zu(%s): %d (0x%02x)\n", pos(), func, val[0], val[0]);
+  114|      0|            } else if (count != 0) {
+  ------------------
+  |  Branch (114:24): [True: 0, False: 0]
+  ------------------
+  115|      0|                std::printf("consume@%zu(%s): %02x..%02x[%zu]\n", pos(), func, val[0],
+  116|      0|                    val[count - 1], count);
+  117|      0|            }
+  118|      0|        }
+  119|     50|        data_ += count;
+  120|     50|        size_ -= count;
+  121|     50|        return val;
+  122|     50|    }
+_ZNK3tox4test9Fuzz_Data4dataEv:
+  103|     37|    const uint8_t *_Nonnull data() const { return data_; }
+_ZN3tox4test9Fuzz_Data8consume1EPKc:
+   63|     74|    Consumer consume1(const char *_Nonnull func) { return Consumer{func, *this}; }
+_ZN3tox4test9Fuzz_Data8ConsumercvbEv:
+   39|     33|        {
+   40|     33|            if (fd.empty())
+  ------------------
+  |  Branch (40:17): [True: 0, False: 33]
+  ------------------
+   41|      0|                return false;
+   42|     33|            const bool val = fd.data_[0];
+   43|     33|            if (FUZZ_DEBUG) {
+  ------------------
+  |  Branch (43:17): [Folded, False: 33]
+  ------------------
+   44|      0|                std::printf("consume@%zu(%s): bool %s\n", fd.pos(), func, val ? "true" : "false");
+  ------------------
+  |  Branch (44:75): [True: 0, False: 0]
+  ------------------
+   45|      0|            }
+   46|     33|            ++fd.data_;
+   47|     33|            --fd.size_;
+   48|     33|            return val;
+   49|     33|        }
+_ZNK3tox4test9Fuzz_Data5emptyEv:
+  104|     33|    bool empty() const { return size_ == 0; }
+DHT_fuzz_test.cc:_ZN3tox4test18fuzz_select_targetIJXadL_ZN12_GLOBAL__N_117TestHandleRequestERNS0_9Fuzz_DataEEEXadL_ZNS2_15TestUnpackNodesES4_EEEEEvPKhm:
+  176|     41|{
+  177|     41|    Fuzz_Data input{data, size};
+  178|       |
+  179|     41|    CONSUME1_OR_RETURN(const uint8_t, selector, input);
+  ------------------
+  |  |  126|     41|    if ((INPUT).size() < sizeof(TYPE)) {      \
+  |  |  ------------------
+  |  |  |  Branch (126:9): [True: 0, False: 41]
+  |  |  ------------------
+  |  |  127|      0|        return;                               \
+  |  |  128|      0|    }                                         \
+  |  |  129|     41|    TYPE NAME = (INPUT).consume1(__func__)
+  ------------------
+  180|     41|    return Fuzz_Target_Selector<Args...>::select(selector, input);
+  181|     41|}
+_ZN3tox4test9Fuzz_DataC2EPKhm:
+   25|     41|        : data_(input_data)
+   26|     41|        , base_(input_data)
+   27|     41|        , size_(input_size)
+   28|     41|    {
+   29|     41|    }
+_ZN3tox4test9Fuzz_Data8ConsumercvT_IhEEv:
+   53|     41|        {
+   54|     41|            if (sizeof(T) > fd.size())
+  ------------------
+  |  Branch (54:17): [True: 0, False: 41]
+  ------------------
+   55|      0|                return T{};
+   56|     41|            const uint8_t *_Nonnull bytes = fd.consume(func, sizeof(T));
+   57|     41|            T val;
+   58|     41|            std::memcpy(&val, bytes, sizeof(T));
+   59|     41|            return val;
+   60|     41|        }
+DHT_fuzz_test.cc:_ZN3tox4test20Fuzz_Target_SelectorIJXadL_ZN12_GLOBAL__N_117TestHandleRequestERNS0_9Fuzz_DataEEEXadL_ZNS2_15TestUnpackNodesES4_EEEE6selectEhS4_:
+  157|     41|    {
+  158|     41|        if (selector == sizeof...(Args)) {
+  ------------------
+  |  Branch (158:13): [True: 6, False: 35]
+  ------------------
+  159|      6|            return Arg(input);
+  160|      6|        }
+  161|     35|        return Fuzz_Target_Selector<Args...>::select(selector, input);
+  162|     41|    }
+DHT_fuzz_test.cc:_ZN3tox4test20Fuzz_Target_SelectorIJXadL_ZN12_GLOBAL__N_115TestUnpackNodesERNS0_9Fuzz_DataEEEEE6selectEhS4_:
+  157|     35|    {
+  158|     35|        if (selector == sizeof...(Args)) {
+  ------------------
+  |  Branch (158:13): [True: 34, False: 1]
+  ------------------
+  159|     34|            return Arg(input);
+  160|     34|        }
+  161|      1|        return Fuzz_Target_Selector<Args...>::select(selector, input);
+  162|     35|    }
+_ZN3tox4test20Fuzz_Target_SelectorIJEE6selectEhRNS0_9Fuzz_DataE:
+  168|      1|    {
+  169|       |        // The selector selected no function, so we do nothing and rely on the
+  170|       |        // fuzzer to come up with a better selector.
+  171|      1|    }
+
+_ZN3tox4test9LogFilterC2Ev:
+   51|     23|    LogFilter() = default;
+
+_ZN3tox4test11ClockSystemD2Ev:
+    5|     23|ClockSystem::~ClockSystem() = default;
+
+_ZN3tox4test11EnvironmentD2Ev:
+    5|     23|Environment::~Environment() = default;
+
+_ZN3tox4test9FakeClockC2Em:
+    6|     23|    : now_ms_(start_time_ms)
+    7|     23|{
+    8|     23|}
+
+_ZN3tox4test10FakeMemoryC2Ev:
+   25|     23|FakeMemory::FakeMemory() = default;
+_ZN3tox4test10FakeMemoryD2Ev:
+   26|     23|FakeMemory::~FakeMemory() = default;
+_ZN3tox4test10FakeMemory6mallocEm:
+   29|     17|{
+   30|     17|    bool fail = failure_injector_ && failure_injector_(size);
+  ------------------
+  |  Branch (30:17): [True: 0, False: 17]
+  |  Branch (30:38): [True: 0, False: 0]
+  ------------------
+   31|       |
+   32|     17|    if (observer_) {
+  ------------------
+  |  Branch (32:9): [True: 0, False: 17]
+  ------------------
+   33|      0|        observer_(!fail);
+   34|      0|    }
+   35|       |
+   36|     17|    if (fail) {
+  ------------------
+  |  Branch (36:9): [True: 0, False: 17]
+  ------------------
+   37|      0|        return nullptr;
+   38|      0|    }
+   39|       |
+   40|     17|    void *ptr = std::malloc(size + sizeof(Header));
+   41|     17|    if (!ptr) {
+  ------------------
+  |  Branch (41:9): [True: 0, False: 17]
+  ------------------
+   42|      0|        return nullptr;
+   43|      0|    }
+   44|       |
+   45|     17|    Header *header = static_cast<Header *>(ptr);
+   46|     17|    header->size = size;
+   47|     17|    header->magic = kMagic;
+   48|       |
+   49|     17|    on_allocation(size);
+   50|       |
+   51|     17|    return header + 1;
+   52|     17|}
+_ZN3tox4test10FakeMemory4freeEPv:
+  100|     17|{
+  101|     17|    if (!ptr) {
+  ------------------
+  |  Branch (101:9): [True: 0, False: 17]
+  ------------------
+  102|      0|        return;
+  103|      0|    }
+  104|       |
+  105|     17|    Header *header = static_cast<Header *>(ptr) - 1;
+  106|     17|    if (header->magic != kMagic) {
+  ------------------
+  |  Branch (106:9): [True: 0, False: 17]
+  ------------------
+  107|      0|        if (header->magic == kFreeMagic) {
+  ------------------
+  |  Branch (107:13): [True: 0, False: 0]
+  ------------------
+  108|      0|            std::cerr << "[FakeMemory] free: Double free detected at " << ptr
+  109|      0|                      << " (header=" << header << ")" << std::endl;
+  110|      0|        } else {
+  111|      0|            std::cerr << "[FakeMemory] free: Invalid pointer (wrong magic 0x" << std::hex
+  112|      0|                      << header->magic << ") at " << ptr << " (header=" << header << ")"
+  113|      0|                      << std::endl;
+  114|      0|        }
+  115|      0|        std::abort();
+  116|      0|    }
+  117|       |
+  118|     17|    size_t size = header->size;
+  119|     17|    on_deallocation(size);
+  120|     17|    header->magic = kFreeMagic;  // Mark as free
+  121|     17|    std::free(header);
+  122|     17|}
+_ZN3tox4test10FakeMemory8c_memoryEv:
+  131|     23|struct Memory FakeMemory::c_memory() { return Memory{&kFakeMemoryVtable, this}; }
+_ZN3tox4test10FakeMemory13on_allocationEm:
+  138|     17|{
+  139|     17|    size_t current = current_allocation_.fetch_add(size) + size;
+  140|     17|    size_t max = max_allocation_.load(std::memory_order_relaxed);
+  141|     17|    while (current > max && !max_allocation_.compare_exchange_weak(max, current)) { }
+  ------------------
+  |  Branch (141:12): [True: 17, False: 0]
+  |  Branch (141:29): [True: 0, False: 17]
+  ------------------
+  142|     17|}
+_ZN3tox4test10FakeMemory15on_deallocationEm:
+  144|     17|void FakeMemory::on_deallocation(size_t size) { current_allocation_.fetch_sub(size); }
+fake_memory.cc:_ZNK3tox4test3$_0clEPvj:
+   15|     17|                           uint32_t size) { return static_cast<FakeMemory *>(obj)->malloc(size); },
+fake_memory.cc:_ZNK3tox4test3$_2clEPvS2_:
+   20|     17|    = [](void *_Nonnull obj, void *_Nullable ptr) { static_cast<FakeMemory *>(obj)->free(ptr); },
+
+_ZN3tox4test10FakeRandomC2Em:
+   21|     23|    : rng_(seed)
+   22|     23|{
+   23|     23|}
+
+_ZN3tox4test12MemorySystemD2Ev:
+    5|     23|MemorySystem::~MemorySystem() = default;
+
+_ZN3tox4test12RandomSystemD2Ev:
+    5|     23|RandomSystem::~RandomSystem() = default;
+
+_ZN3tox4test20SimulatedEnvironmentC2Ev:
+    8|     23|    : sim_(std::make_unique<Simulation>())
+    9|     23|    , global_random_(std::make_unique<FakeRandom>(12345))
+   10|     23|    , global_memory_(std::make_unique<FakeMemory>())
+   11|     23|{
+   12|     23|}
+_ZN3tox4test20SimulatedEnvironmentD2Ev:
+   14|     23|SimulatedEnvironment::~SimulatedEnvironment() = default;
+_ZN3tox4test20SimulatedEnvironment11fake_memoryEv:
+   34|     23|FakeMemory &SimulatedEnvironment::fake_memory() { return *global_memory_; }
+
+_ZN3tox4test10SimulationC2Ev:
+   97|     23|    : clock_(std::make_unique<FakeClock>())
+   98|     23|    , net_(std::make_unique<NetworkUniverse>())
+   99|     23|{
+  100|     23|}
+_ZN3tox4test10SimulationD2Ev:
+  102|     23|Simulation::~Simulation() = default;
+
+cmp_init:
+  837|     34|                                         cmp_writer *write) {
+  838|     34|  ctx->error = CMP_ERROR_NONE;
+  839|     34|  ctx->buf = buf;
+  840|     34|  ctx->read = read;
+  841|     34|  ctx->skip = skip;
+  842|     34|  ctx->write = write;
+  843|     34|}
+
+handle_request:
+  324|      4|{
+  325|      4|    if (self_public_key == nullptr || public_key == nullptr || data == nullptr || request_id == nullptr
+  ------------------
+  |  |   63|      8|#define nullptr NULL
+  ------------------
+                  if (self_public_key == nullptr || public_key == nullptr || data == nullptr || request_id == nullptr
+  ------------------
+  |  |   63|      8|#define nullptr NULL
+  ------------------
+                  if (self_public_key == nullptr || public_key == nullptr || data == nullptr || request_id == nullptr
+  ------------------
+  |  |   63|      8|#define nullptr NULL
+  ------------------
+                  if (self_public_key == nullptr || public_key == nullptr || data == nullptr || request_id == nullptr
+  ------------------
+  |  |   63|      8|#define nullptr NULL
+  ------------------
+  |  Branch (325:9): [True: 0, False: 4]
+  |  Branch (325:39): [True: 0, False: 4]
+  |  Branch (325:64): [True: 0, False: 4]
+  |  Branch (325:83): [True: 0, False: 4]
+  ------------------
+  326|      4|            || packet == nullptr) {
+  ------------------
+  |  |   63|      4|#define nullptr NULL
+  ------------------
+  |  Branch (326:16): [True: 0, False: 4]
+  ------------------
+  327|      0|        return -1;
+  328|      0|    }
+  329|       |
+  330|      4|    if (packet_length <= CRYPTO_SIZE + CRYPTO_MAC_SIZE || packet_length > MAX_CRYPTO_REQUEST_SIZE) {
+  ------------------
+  |  |  287|      4|#define CRYPTO_SIZE (1 + CRYPTO_PUBLIC_KEY_SIZE * 2 + CRYPTO_NONCE_SIZE)
+  |  |  ------------------
+  |  |  |  |   44|      4|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  ------------------
+  |  |               #define CRYPTO_SIZE (1 + CRYPTO_PUBLIC_KEY_SIZE * 2 + CRYPTO_NONCE_SIZE)
+  |  |  ------------------
+  |  |  |  |   70|      4|#define CRYPTO_NONCE_SIZE              24
+  |  |  ------------------
+  ------------------
+                  if (packet_length <= CRYPTO_SIZE + CRYPTO_MAC_SIZE || packet_length > MAX_CRYPTO_REQUEST_SIZE) {
+  ------------------
+  |  |   65|      8|#define CRYPTO_MAC_SIZE                16
+  ------------------
+                  if (packet_length <= CRYPTO_SIZE + CRYPTO_MAC_SIZE || packet_length > MAX_CRYPTO_REQUEST_SIZE) {
+  ------------------
+  |  |   67|      3|#define MAX_CRYPTO_REQUEST_SIZE 1024
+  ------------------
+  |  Branch (330:9): [True: 1, False: 3]
+  |  Branch (330:59): [True: 1, False: 2]
+  ------------------
+  331|      2|        return -1;
+  332|      2|    }
+  333|       |
+  334|      2|    if (!pk_equal(packet + 1, self_public_key)) {
+  ------------------
+  |  Branch (334:9): [True: 1, False: 1]
+  ------------------
+  335|      1|        return -1;
+  336|      1|    }
+  337|       |
+  338|      1|    memcpy(public_key, packet + 1 + CRYPTO_PUBLIC_KEY_SIZE, CRYPTO_PUBLIC_KEY_SIZE);
+  ------------------
+  |  |   44|      1|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  ------------------
+                  memcpy(public_key, packet + 1 + CRYPTO_PUBLIC_KEY_SIZE, CRYPTO_PUBLIC_KEY_SIZE);
+  ------------------
+  |  |   44|      1|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  ------------------
+  339|      1|    const uint8_t *const nonce = packet + 1 + CRYPTO_PUBLIC_KEY_SIZE * 2;
+  ------------------
+  |  |   44|      1|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  ------------------
+  340|      1|    uint8_t temp[MAX_CRYPTO_REQUEST_SIZE];
+  341|      1|    int32_t len1 = decrypt_data(mem, public_key, self_secret_key, nonce,
+  342|      1|                                packet + CRYPTO_SIZE, packet_length - CRYPTO_SIZE, temp);
+  ------------------
+  |  |  287|      1|#define CRYPTO_SIZE (1 + CRYPTO_PUBLIC_KEY_SIZE * 2 + CRYPTO_NONCE_SIZE)
+  |  |  ------------------
+  |  |  |  |   44|      1|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  ------------------
+  |  |               #define CRYPTO_SIZE (1 + CRYPTO_PUBLIC_KEY_SIZE * 2 + CRYPTO_NONCE_SIZE)
+  |  |  ------------------
+  |  |  |  |   70|      1|#define CRYPTO_NONCE_SIZE              24
+  |  |  ------------------
+  ------------------
+                                              packet + CRYPTO_SIZE, packet_length - CRYPTO_SIZE, temp);
+  ------------------
+  |  |  287|      1|#define CRYPTO_SIZE (1 + CRYPTO_PUBLIC_KEY_SIZE * 2 + CRYPTO_NONCE_SIZE)
+  |  |  ------------------
+  |  |  |  |   44|      1|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  ------------------
+  |  |               #define CRYPTO_SIZE (1 + CRYPTO_PUBLIC_KEY_SIZE * 2 + CRYPTO_NONCE_SIZE)
+  |  |  ------------------
+  |  |  |  |   70|      1|#define CRYPTO_NONCE_SIZE              24
+  |  |  ------------------
+  ------------------
+  343|       |
+  344|      1|    if (len1 == -1 || len1 == 0) {
+  ------------------
+  |  Branch (344:9): [True: 0, False: 1]
+  |  Branch (344:23): [True: 0, False: 1]
+  ------------------
+  345|      0|        crypto_memzero(temp, MAX_CRYPTO_REQUEST_SIZE);
+  ------------------
+  |  |   67|      0|#define MAX_CRYPTO_REQUEST_SIZE 1024
+  ------------------
+  346|      0|        return -1;
+  347|      0|    }
+  348|       |
+  349|      1|    assert(len1 == packet_length - CRYPTO_SIZE - CRYPTO_MAC_SIZE);
+  ------------------
+  |  Branch (349:5): [True: 1, False: 0]
+  ------------------
+  350|       |    // Because coverity can't figure out this equation:
+  351|      1|    assert(len1 <= MAX_CRYPTO_REQUEST_SIZE - CRYPTO_SIZE - CRYPTO_MAC_SIZE);
+  ------------------
+  |  Branch (351:5): [True: 1, False: 0]
+  ------------------
+  352|       |
+  353|      1|    request_id[0] = temp[0];
+  354|      1|    --len1;
+  355|      1|    memcpy(data, temp + 1, len1);
+  356|      1|    crypto_memzero(temp, MAX_CRYPTO_REQUEST_SIZE);
+  ------------------
+  |  |   67|      1|#define MAX_CRYPTO_REQUEST_SIZE 1024
+  ------------------
+  357|      1|    return len1;
+  358|      1|}
+pack_nodes:
+  421|     17|{
+  422|     17|    const uint32_t size = bin_pack_obj_array_b_size(bin_pack_node_handler, nodes, number, logger);
+  423|     17|    if (!bin_pack_obj_array_b(bin_pack_node_handler, nodes, number, logger, data, length)) {
+  ------------------
+  |  Branch (423:9): [True: 0, False: 17]
+  ------------------
+  424|      0|        return -1;
+  425|      0|    }
+  426|     17|    return size;
+  427|     17|}
+unpack_nodes:
+  431|     50|{
+  432|     50|    uint32_t num = 0;
+  433|     50|    uint32_t len_processed = 0;
+  434|       |
+  435|    138|    while (num < max_num_nodes && len_processed < length) {
+  ------------------
+  |  Branch (435:12): [True: 136, False: 2]
+  |  Branch (435:35): [True: 116, False: 20]
+  ------------------
+  436|    116|        const int ipp_size = unpack_ip_port(&nodes[num].ip_port, data + len_processed, length - len_processed, tcp_enabled);
+  437|       |
+  438|    116|        if (ipp_size == -1) {
+  ------------------
+  |  Branch (438:13): [True: 20, False: 96]
+  ------------------
+  439|     20|            break;
+  440|     20|        }
+  441|       |
+  442|     96|        len_processed += ipp_size;
+  443|       |
+  444|     96|        if (len_processed + CRYPTO_PUBLIC_KEY_SIZE > length) {
+  ------------------
+  |  |   44|     96|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  ------------------
+  |  Branch (444:13): [True: 8, False: 88]
+  ------------------
+  445|      8|            return -1;
+  446|      8|        }
+  447|       |
+  448|     88|        memcpy(nodes[num].public_key, data + len_processed, CRYPTO_PUBLIC_KEY_SIZE);
+  ------------------
+  |  |   44|     88|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  ------------------
+  449|     88|        len_processed += CRYPTO_PUBLIC_KEY_SIZE;
+  ------------------
+  |  |   44|     88|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  ------------------
+  450|     88|        ++num;
+  451|       |
+  452|     88|#ifndef NDEBUG
+  453|     88|        const uint32_t increment = ipp_size + CRYPTO_PUBLIC_KEY_SIZE;
+  ------------------
+  |  |   44|     88|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  ------------------
+  454|     88|        assert(increment == PACKED_NODE_SIZE_IP4 || increment == PACKED_NODE_SIZE_IP6);
+  ------------------
+  |  Branch (454:9): [True: 52, False: 36]
+  |  Branch (454:9): [True: 36, False: 0]
+  ------------------
+  455|     88|#endif /* NDEBUG */
+  456|     88|    }
+  457|       |
+  458|     42|    if (num == 0 && max_num_nodes > 0 && length > 0) {
+  ------------------
+  |  Branch (458:9): [True: 8, False: 34]
+  |  Branch (458:21): [True: 8, False: 0]
+  |  Branch (458:42): [True: 7, False: 1]
+  ------------------
+  459|      7|        return -1;
+  460|      7|    }
+  461|       |
+  462|     35|    if (processed_data_len != nullptr) {
+  ------------------
+  |  |   63|     35|#define nullptr NULL
+  ------------------
+  |  Branch (462:9): [True: 35, False: 0]
+  ------------------
+  463|     35|        *processed_data_len = len_processed;
+  464|     35|    }
+  465|       |
+  466|     35|    return num;
+  467|     42|}
+DHT.c:bin_pack_node_handler:
+  414|     76|{
+  415|     76|    const Node_format *nodes = (const Node_format *)arr;
+  416|     76|    return bin_pack_ip_port(bp, logger, &nodes[index].ip_port)
+  ------------------
+  |  Branch (416:12): [True: 76, False: 0]
+  ------------------
+  417|     76|           && bin_pack_bin_b(bp, nodes[index].public_key, CRYPTO_PUBLIC_KEY_SIZE);
+  ------------------
+  |  |   44|     76|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  ------------------
+  |  Branch (417:15): [True: 76, False: 0]
+  ------------------
+  418|     76|}
+
+LLVMFuzzerTestOneInput:
+   70|     41|{
+   71|     41|    tox::test::fuzz_select_target<TestHandleRequest, TestUnpackNodes>(data, size);
+   72|     41|    return 0;
+   73|     41|}
+DHT_fuzz_test.cc:_ZN12_GLOBAL__N_117TestHandleRequestERN3tox4test9Fuzz_DataE:
+   17|      6|{
+   18|      6|    SimulatedEnvironment env;
+   19|      6|    auto c_mem = env.fake_memory().c_memory();
+   20|       |
+   21|      6|    CONSUME_OR_RETURN(const std::uint8_t *self_public_key, input, CRYPTO_PUBLIC_KEY_SIZE);
+  ------------------
+  |  |  138|      6|    if ((INPUT).size() < (SIZE)) {           \
+  |  |  ------------------
+  |  |  |  Branch (138:9): [True: 1, False: 5]
+  |  |  ------------------
+  |  |  139|      1|        return;                              \
+  |  |  140|      1|    }                                        \
+  |  |  141|      6|    DECL = (INPUT).consume(__func__, (SIZE))
+  ------------------
+   22|      5|    CONSUME_OR_RETURN(const std::uint8_t *self_secret_key, input, CRYPTO_SECRET_KEY_SIZE);
+  ------------------
+  |  |  138|      5|    if ((INPUT).size() < (SIZE)) {           \
+  |  |  ------------------
+  |  |  |  Branch (138:9): [True: 1, False: 4]
+  |  |  ------------------
+  |  |  139|      1|        return;                              \
+  |  |  140|      1|    }                                        \
+  |  |  141|      5|    DECL = (INPUT).consume(__func__, (SIZE))
+  ------------------
+   23|       |
+   24|      4|    std::uint8_t public_key[CRYPTO_PUBLIC_KEY_SIZE];
+   25|      4|    std::uint8_t request[MAX_CRYPTO_REQUEST_SIZE];
+   26|      4|    std::uint8_t request_id;
+   27|      4|    handle_request(&c_mem, self_public_key, self_secret_key, public_key, request, &request_id,
+   28|      4|        input.data(), input.size());
+   29|      4|}
+DHT_fuzz_test.cc:_ZN12_GLOBAL__N_115TestUnpackNodesERN3tox4test9Fuzz_DataE:
+   32|     34|{
+   33|     34|    CONSUME1_OR_RETURN(const bool, tcp_enabled, input);
+  ------------------
+  |  |  126|     34|    if ((INPUT).size() < sizeof(TYPE)) {      \
+  |  |  ------------------
+  |  |  |  Branch (126:9): [True: 1, False: 33]
+  |  |  ------------------
+  |  |  127|      1|        return;                               \
+  |  |  128|      1|    }                                         \
+  |  |  129|     34|    TYPE NAME = (INPUT).consume1(__func__)
+  ------------------
+   34|       |
+   35|     33|    const std::uint16_t node_count = 5;
+   36|     33|    Node_format nodes[node_count];
+   37|     33|    std::uint16_t processed_data_len;
+   38|     33|    const int packed_count = unpack_nodes(
+   39|     33|        nodes, node_count, &processed_data_len, input.data(), input.size(), tcp_enabled);
+   40|     33|    if (packed_count > 0) {
+  ------------------
+  |  Branch (40:9): [True: 17, False: 16]
+  ------------------
+   41|     17|        SimulatedEnvironment env;
+   42|     17|        auto c_mem = env.fake_memory().c_memory();
+   43|     17|        Logger *logger = logger_new(&c_mem);
+   44|     17|        std::vector<std::uint8_t> packed(packed_count * PACKED_NODE_SIZE_IP6);
+  ------------------
+  |  |   75|     17|#define PACKED_NODE_SIZE_IP6 (1 + SIZE_IP6 + sizeof(uint16_t) + CRYPTO_PUBLIC_KEY_SIZE)
+  |  |  ------------------
+  |  |  |  |   26|     17|#define SIZE_IP6 16
+  |  |  ------------------
+  |  |               #define PACKED_NODE_SIZE_IP6 (1 + SIZE_IP6 + sizeof(uint16_t) + CRYPTO_PUBLIC_KEY_SIZE)
+  |  |  ------------------
+  |  |  |  |   44|     17|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  ------------------
+  ------------------
+   45|     17|        const int packed_size
+   46|     17|            = pack_nodes(logger, packed.data(), packed.size(), nodes, packed_count);
+   47|     17|        LOGGER_ASSERT(logger, packed_size == processed_data_len,
+  ------------------
+  |  |   89|     17|    do {                                           \
+  |  |   90|     17|        if (!(cond)) {                             \
+  |  |  ------------------
+  |  |  |  Branch (90:13): [True: 0, False: 17]
+  |  |  ------------------
+  |  |   91|      0|            LOGGER_ERROR(log, "Assertion failed"); \
+  |  |  ------------------
+  |  |  |  |   80|      0|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  Branch (70:13): [True: 0, Folded]
+  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  |  |  ------------------
+  |  |  |  |  ------------------
+  |  |  ------------------
+  |  |   92|      0|            LOGGER_FATAL(log, __VA_ARGS__);        \
+  |  |  ------------------
+  |  |  |  |   83|      0|    do {                                \
+  |  |  |  |   84|      0|        LOGGER_ERROR(log, __VA_ARGS__); \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   80|      0|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  |  |  Branch (70:13): [True: 0, Folded]
+  |  |  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  ------------------
+  |  |  |  |  ------------------
+  |  |  |  |   85|      0|        logger_abort();                 \
+  |  |  |  |   86|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (86:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  |  |   93|      0|        }                                          \
+  |  |   94|     17|    } while (0)
+  |  |  ------------------
+  |  |  |  Branch (94:14): [Folded, False: 17]
+  |  |  ------------------
+  ------------------
+   48|     17|            "packed size (%d) != unpacked size (%d)", packed_size, processed_data_len);
+   49|     17|        logger_kill(logger);
+   50|       |
+   51|       |        // Check that packed nodes can be unpacked again and result in the
+   52|       |        // original unpacked nodes.
+   53|     17|        Node_format nodes2[node_count];
+   54|     17|        std::uint16_t processed_data_len2;
+   55|     17|        const int packed_count2 = unpack_nodes(
+   56|     17|            nodes2, node_count, &processed_data_len2, packed.data(), packed.size(), tcp_enabled);
+   57|     17|        (void)packed_count2;
+   58|       |#if 0
+   59|       |        assert(processed_data_len2 == processed_data_len);
+   60|       |        assert(packed_count2 == packed_count);
+   61|       |#endif
+   62|       |        assert(std::memcmp(nodes, nodes2, sizeof(Node_format) * packed_count) == 0);
+  ------------------
+  |  Branch (62:9): [True: 17, False: 0]
+  ------------------
+   63|     17|    }
+   64|     33|}
+
+bin_pack_obj_array_b_size:
+   89|     17|{
+   90|     17|    Bin_Pack bp;
+   91|     17|    bin_pack_init(&bp, nullptr, 0);
+  ------------------
+  |  |   63|     17|#define nullptr NULL
+  ------------------
+   92|     17|    if (arr == nullptr) {
+  ------------------
+  |  |   63|     17|#define nullptr NULL
+  ------------------
+  |  Branch (92:9): [True: 0, False: 17]
+  ------------------
+   93|      0|        assert(arr_size == 0);
+  ------------------
+  |  Branch (93:9): [True: 0, False: 0]
+  ------------------
+   94|      0|    }
+   95|     55|    for (uint32_t i = 0; i < arr_size; ++i) {
+  ------------------
+  |  Branch (95:26): [True: 38, False: 17]
+  ------------------
+   96|     38|        if (!callback(arr, i, logger, &bp)) {
+  ------------------
+  |  Branch (96:13): [True: 0, False: 38]
+  ------------------
+   97|      0|            return UINT32_MAX;
+   98|      0|        }
+   99|     38|    }
+  100|     17|    return bp.bytes_pos;
+  101|     17|}
+bin_pack_obj_array_b:
+  104|     17|{
+  105|     17|    Bin_Pack bp;
+  106|     17|    bin_pack_init(&bp, buf, buf_size);
+  107|     17|    if (arr == nullptr) {
+  ------------------
+  |  |   63|     17|#define nullptr NULL
+  ------------------
+  |  Branch (107:9): [True: 0, False: 17]
+  ------------------
+  108|      0|        assert(arr_size == 0);
+  ------------------
+  |  Branch (108:9): [True: 0, False: 0]
+  ------------------
+  109|      0|    }
+  110|     55|    for (uint32_t i = 0; i < arr_size; ++i) {
+  ------------------
+  |  Branch (110:26): [True: 38, False: 17]
+  ------------------
+  111|     38|        if (!callback(arr, i, logger, &bp)) {
+  ------------------
+  |  Branch (111:13): [True: 0, False: 38]
+  ------------------
+  112|      0|            return false;
+  113|      0|        }
+  114|     38|    }
+  115|     17|    return true;
+  116|     17|}
+bin_pack_u08_b:
+  205|    228|{
+  206|    228|    return bp->ctx.write(&bp->ctx, &val, 1) == 1;
+  207|    228|}
+bin_pack_u16_b:
+  210|     76|{
+  211|     76|    return bin_pack_u08_b(bp, (val >> 8) & 0xff)
+  ------------------
+  |  Branch (211:12): [True: 76, False: 0]
+  ------------------
+  212|     76|           && bin_pack_u08_b(bp, val & 0xff);
+  ------------------
+  |  Branch (212:15): [True: 76, False: 0]
+  ------------------
+  213|     76|}
+bin_pack_bin_b:
+  228|    152|{
+  229|    152|    if (length > 0 && data == nullptr) {
+  ------------------
+  |  |   63|    152|#define nullptr NULL
+  ------------------
+  |  Branch (229:9): [True: 152, False: 0]
+  |  Branch (229:23): [True: 0, False: 152]
+  ------------------
+  230|      0|        return false;
+  231|      0|    }
+  232|       |
+  233|    152|    return bp->ctx.write(&bp->ctx, data, length) == length;
+  234|    152|}
+bin_pack.c:bin_pack_init:
+   64|     34|{
+   65|     34|    bp->bytes = buf;
+   66|     34|    bp->bytes_size = buf_size;
+   67|     34|    bp->bytes_pos = 0;
+   68|     34|    cmp_init(&bp->ctx, bp, null_reader, null_skipper, buf_writer);
+   69|     34|}
+bin_pack.c:buf_writer:
+   35|    380|{
+   36|    380|    const uint8_t *const bytes = (const uint8_t *)data;
+   37|       |
+   38|    380|    if (count == 0) {
+  ------------------
+  |  Branch (38:9): [True: 0, False: 380]
+  ------------------
+   39|      0|        return 0;
+   40|      0|    }
+   41|       |
+   42|    380|    if (bytes == nullptr) {
+  ------------------
+  |  |   63|    380|#define nullptr NULL
+  ------------------
+  |  Branch (42:9): [True: 0, False: 380]
+  ------------------
+   43|      0|        return 0;
+   44|      0|    }
+   45|    380|    Bin_Pack *const bp = (Bin_Pack *)ctx->buf;
+   46|    380|    assert(bp != nullptr);
+  ------------------
+  |  Branch (46:5): [True: 380, False: 0]
+  ------------------
+   47|    380|    const uint32_t new_pos = bp->bytes_pos + count;
+   48|    380|    if (new_pos < bp->bytes_pos) {
+  ------------------
+  |  Branch (48:9): [True: 0, False: 380]
+  ------------------
+   49|       |        // 32 bit overflow.
+   50|      0|        return 0;
+   51|      0|    }
+   52|    380|    if (bp->bytes != nullptr) {
+  ------------------
+  |  |   63|    380|#define nullptr NULL
+  ------------------
+  |  Branch (52:9): [True: 190, False: 190]
+  ------------------
+   53|    190|        if (new_pos > bp->bytes_size) {
+  ------------------
+  |  Branch (53:13): [True: 0, False: 190]
+  ------------------
+   54|       |            // Buffer too small.
+   55|      0|            return 0;
+   56|      0|        }
+   57|    190|        memcpy(&bp->bytes[bp->bytes_pos], bytes, count);
+   58|    190|    }
+   59|    380|    bp->bytes_pos += count;
+   60|    380|    return count;
+   61|    380|}
+
+crypto_memzero:
+  115|      2|{
+  116|      2|#if defined(FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION)
+  117|      2|    memzero((uint8_t *)data, length);
+  118|       |#else
+  119|       |    sodium_memzero(data, length);
+  120|       |#endif /* FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION */
+  121|      2|}
+pk_equal:
+  144|      2|{
+  145|      2|    return memcmp(pk1, pk2, CRYPTO_PUBLIC_KEY_SIZE) == 0;
+  ------------------
+  |  |   44|      2|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  ------------------
+  146|      2|}
+encrypt_precompute:
+  224|      1|{
+  225|      1|#ifdef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION
+  226|      1|    memcpy(shared_key, public_key, CRYPTO_SHARED_KEY_SIZE);
+  ------------------
+  |  |   54|      1|#define CRYPTO_SHARED_KEY_SIZE         32
+  ------------------
+  227|      1|    return 0;
+  228|       |#else
+  229|       |    return crypto_box_beforenm(shared_key, public_key, secret_key);
+  230|       |#endif /* FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION */
+  231|      1|}
+decrypt_data_symmetric:
+  291|      1|{
+  292|      1|    if (length <= crypto_box_BOXZEROBYTES || shared_key == nullptr || nonce == nullptr || encrypted == nullptr
+  ------------------
+  |  |   63|      2|#define nullptr NULL
+  ------------------
+                  if (length <= crypto_box_BOXZEROBYTES || shared_key == nullptr || nonce == nullptr || encrypted == nullptr
+  ------------------
+  |  |   63|      2|#define nullptr NULL
+  ------------------
+                  if (length <= crypto_box_BOXZEROBYTES || shared_key == nullptr || nonce == nullptr || encrypted == nullptr
+  ------------------
+  |  |   63|      2|#define nullptr NULL
+  ------------------
+  |  Branch (292:9): [True: 0, False: 1]
+  |  Branch (292:46): [True: 0, False: 1]
+  |  Branch (292:71): [True: 0, False: 1]
+  |  Branch (292:91): [True: 0, False: 1]
+  ------------------
+  293|      1|            || plain == nullptr) {
+  ------------------
+  |  |   63|      1|#define nullptr NULL
+  ------------------
+  |  Branch (293:16): [True: 0, False: 1]
+  ------------------
+  294|      0|        return -1;
+  295|      0|    }
+  296|       |
+  297|      1|#ifdef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION
+  298|      1|    assert(length >= crypto_box_MACBYTES);
+  ------------------
+  |  Branch (298:5): [True: 1, False: 0]
+  ------------------
+  299|      1|    memcpy(plain, encrypted, length - crypto_box_MACBYTES);  // Don't encrypt anything
+  300|       |#else
+  301|       |
+  302|       |    const size_t size_temp_plain = length + crypto_box_ZEROBYTES;
+  303|       |    const size_t size_temp_encrypted = length + crypto_box_BOXZEROBYTES;
+  304|       |
+  305|       |    uint8_t *temp_plain = crypto_malloc(mem, size_temp_plain);
+  306|       |    uint8_t *temp_encrypted = crypto_malloc(mem, size_temp_encrypted);
+  307|       |
+  308|       |    if (temp_plain == nullptr || temp_encrypted == nullptr) {
+  309|       |        crypto_free(mem, temp_plain, size_temp_plain);
+  310|       |        crypto_free(mem, temp_encrypted, size_temp_encrypted);
+  311|       |        return -1;
+  312|       |    }
+  313|       |
+  314|       |    // crypto_box_open_afternm requires the entire range of the output array be
+  315|       |    // initialised with something. It doesn't matter what it's initialised with,
+  316|       |    // so we'll pick 0x00.
+  317|       |    memzero(temp_plain, size_temp_plain);
+  318|       |
+  319|       |    memzero(temp_encrypted, crypto_box_BOXZEROBYTES);
+  320|       |    // Pad the message with 16 0 bytes.
+  321|       |    memcpy(temp_encrypted + crypto_box_BOXZEROBYTES, encrypted, length);
+  322|       |
+  323|       |    if (crypto_box_open_afternm(temp_plain, temp_encrypted, length + crypto_box_BOXZEROBYTES, nonce,
+  324|       |                                shared_key) != 0) {
+  325|       |        crypto_free(mem, temp_plain, size_temp_plain);
+  326|       |        crypto_free(mem, temp_encrypted, size_temp_encrypted);
+  327|       |        return -1;
+  328|       |    }
+  329|       |
+  330|       |    memcpy(plain, temp_plain + crypto_box_ZEROBYTES, length - crypto_box_MACBYTES);
+  331|       |
+  332|       |    crypto_free(mem, temp_plain, size_temp_plain);
+  333|       |    crypto_free(mem, temp_encrypted, size_temp_encrypted);
+  334|       |#endif /* FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION */
+  335|      1|    assert(length > crypto_box_MACBYTES);
+  ------------------
+  |  Branch (335:5): [True: 1, False: 0]
+  ------------------
+  336|      1|    assert(length < INT32_MAX);
+  ------------------
+  |  Branch (336:5): [True: 1, False: 0]
+  ------------------
+  337|      1|    return (int32_t)(length - crypto_box_MACBYTES);
+  338|      1|}
+decrypt_data:
+  362|      1|{
+  363|      1|    if (public_key == nullptr || secret_key == nullptr) {
+  ------------------
+  |  |   63|      2|#define nullptr NULL
+  ------------------
+                  if (public_key == nullptr || secret_key == nullptr) {
+  ------------------
+  |  |   63|      1|#define nullptr NULL
+  ------------------
+  |  Branch (363:9): [True: 0, False: 1]
+  |  Branch (363:34): [True: 0, False: 1]
+  ------------------
+  364|      0|        return -1;
+  365|      0|    }
+  366|       |
+  367|      1|    uint8_t k[crypto_box_BEFORENMBYTES];
+  368|      1|    encrypt_precompute(public_key, secret_key, k);
+  369|      1|    const int ret = decrypt_data_symmetric(mem, k, nonce, encrypted, length, plain);
+  370|      1|    crypto_memzero(k, sizeof(k));
+  371|      1|    return ret;
+  372|      1|}
+
+logger_new:
+   33|     17|{
+   34|     17|    Logger *log = (Logger *)mem_alloc(mem, sizeof(Logger));
+   35|       |
+   36|     17|    if (log == nullptr) {
+  ------------------
+  |  |   63|     17|#define nullptr NULL
+  ------------------
+  |  Branch (36:9): [True: 0, False: 17]
+  ------------------
+   37|      0|        return nullptr;
+  ------------------
+  |  |   63|      0|#define nullptr NULL
+  ------------------
+   38|      0|    }
+   39|       |
+   40|     17|    log->mem = mem;
+   41|       |
+   42|     17|    return log;
+   43|     17|}
+logger_kill:
+   46|     17|{
+   47|     17|    if (log == nullptr) {
+  ------------------
+  |  |   63|     17|#define nullptr NULL
+  ------------------
+  |  Branch (47:9): [True: 0, False: 17]
+  ------------------
+   48|      0|        return;
+   49|      0|    }
+   50|       |
+   51|     17|    mem_delete(log->mem, log);
+   52|     17|}
+
+mem_balloc:
+   13|     17|{
+   14|     17|    void *const ptr = mem->funcs->malloc_callback(mem->user_data, size);
+   15|     17|    return ptr;
+   16|     17|}
+mem_alloc:
+   25|     17|{
+   26|     17|    void *const ptr = mem_balloc(mem, size);
+   27|     17|    if (ptr != nullptr) {
+  ------------------
+  |  |   63|     17|#define nullptr NULL
+  ------------------
+  |  Branch (27:9): [True: 17, False: 0]
+  ------------------
+   28|     17|        memset(ptr, 0, size);
+   29|     17|    }
+   30|     17|    return ptr;
+   31|     17|}
+mem_delete:
+   58|     17|{
+   59|     17|    mem->funcs->dealloc_callback(mem->user_data, ptr);
+   60|     17|}
+
+net_family_ipv4:
+  180|     33|{
+  181|     33|    return family_ipv4;
+  182|     33|}
+net_family_ipv6:
+  185|     23|{
+  186|     23|    return family_ipv6;
+  187|     23|}
+net_family_tcp_ipv4:
+  200|     29|{
+  201|     29|    return family_tcp_ipv4;
+  202|     29|}
+net_family_tcp_ipv6:
+  205|     18|{
+  206|     18|    return family_tcp_ipv6;
+  207|     18|}
+net_family_is_ipv4:
+  225|     76|{
+  226|     76|    return family.value == family_ipv4.value;
+  227|     76|}
+net_family_is_ipv6:
+  230|     30|{
+  231|     30|    return family.value == family_ipv6.value;
+  232|     30|}
+net_family_is_tcp_ipv4:
+  245|     48|{
+  246|     48|    return family.value == family_tcp_ipv4.value;
+  247|     48|}
+net_family_is_tcp_ipv6:
+  250|     14|{
+  251|     14|    return family.value == family_tcp_ipv6.value;
+  252|     14|}
+
+ipport_reset:
+  647|    103|{
+  648|    103|    if (ipport == nullptr) {
+  ------------------
+  |  |   63|    103|#define nullptr NULL
+  ------------------
+  |  Branch (648:9): [True: 0, False: 103]
+  ------------------
+  649|      0|        return;
+  650|      0|    }
+  651|       |
+  652|    103|    *ipport = empty_ip_port;
+  653|    103|}
+bin_pack_ip_port:
+  740|     76|{
+  741|     76|    bool is_ipv4;
+  742|     76|    uint8_t family;
+  743|       |
+  744|     76|    if (net_family_is_ipv4(ip_port->ip.family)) {
+  ------------------
+  |  Branch (744:9): [True: 28, False: 48]
+  ------------------
+  745|       |        // TODO(irungentoo): use functions to convert endianness
+  746|     28|        is_ipv4 = true;
+  747|     28|        family = TOX_AF_INET;
+  ------------------
+  |  |   65|     28|#define TOX_AF_INET 2
+  ------------------
+  748|     48|    } else if (net_family_is_tcp_ipv4(ip_port->ip.family)) {
+  ------------------
+  |  Branch (748:16): [True: 18, False: 30]
+  ------------------
+  749|     18|        is_ipv4 = true;
+  750|     18|        family = TOX_TCP_INET;
+  ------------------
+  |  |   67|     18|#define TOX_TCP_INET 130
+  ------------------
+  751|     30|    } else if (net_family_is_ipv6(ip_port->ip.family)) {
+  ------------------
+  |  Branch (751:16): [True: 16, False: 14]
+  ------------------
+  752|     16|        is_ipv4 = false;
+  753|     16|        family = TOX_AF_INET6;
+  ------------------
+  |  |   66|     16|#define TOX_AF_INET6 10
+  ------------------
+  754|     16|    } else if (net_family_is_tcp_ipv6(ip_port->ip.family)) {
+  ------------------
+  |  Branch (754:16): [True: 14, False: 0]
+  ------------------
+  755|     14|        is_ipv4 = false;
+  756|     14|        family = TOX_TCP_INET6;
+  ------------------
+  |  |   68|     14|#define TOX_TCP_INET6 138
+  ------------------
+  757|     14|    } else {
+  758|      0|        Ip_Ntoa ip_str;
+  759|       |        // TODO(iphydf): Find out why we're trying to pack invalid IPs, stop
+  760|       |        // doing that, and turn this into an error.
+  761|      0|        LOGGER_TRACE(logger, "cannot pack invalid IP: %s", net_ip_ntoa(&ip_port->ip, &ip_str));
+  ------------------
+  |  |   76|      0|#define LOGGER_TRACE(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_TRACE, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  762|      0|        return false;
+  763|      0|    }
+  764|       |
+  765|     76|    return bin_pack_u08_b(bp, family)
+  ------------------
+  |  Branch (765:12): [True: 76, False: 0]
+  ------------------
+  766|     76|           && bin_pack_ip(bp, &ip_port->ip, is_ipv4)
+  ------------------
+  |  Branch (766:15): [True: 76, False: 0]
+  ------------------
+  767|     76|           && bin_pack_u16_b(bp, net_ntohs(ip_port->port));
+  ------------------
+  |  Branch (767:15): [True: 76, False: 0]
+  ------------------
+  768|     76|}
+unpack_ip_port:
+  793|    116|{
+  794|    116|    if (data == nullptr) {
+  ------------------
+  |  |   63|    116|#define nullptr NULL
+  ------------------
+  |  Branch (794:9): [True: 0, False: 116]
+  ------------------
+  795|      0|        return -1;
+  796|      0|    }
+  797|       |
+  798|    116|    bool is_ipv4;
+  799|    116|    Family host_family;
+  800|       |
+  801|    116|    if (data[0] == TOX_AF_INET) {
+  ------------------
+  |  |   65|    116|#define TOX_AF_INET 2
+  ------------------
+  |  Branch (801:9): [True: 33, False: 83]
+  ------------------
+  802|     33|        is_ipv4 = true;
+  803|     33|        host_family = net_family_ipv4();
+  804|     83|    } else if (data[0] == TOX_TCP_INET) {
+  ------------------
+  |  |   67|     83|#define TOX_TCP_INET 130
+  ------------------
+  |  Branch (804:16): [True: 30, False: 53]
+  ------------------
+  805|     30|        if (!tcp_enabled) {
+  ------------------
+  |  Branch (805:13): [True: 1, False: 29]
+  ------------------
+  806|      1|            return -1;
+  807|      1|        }
+  808|       |
+  809|     29|        is_ipv4 = true;
+  810|     29|        host_family = net_family_tcp_ipv4();
+  811|     53|    } else if (data[0] == TOX_AF_INET6) {
+  ------------------
+  |  |   66|     53|#define TOX_AF_INET6 10
+  ------------------
+  |  Branch (811:16): [True: 23, False: 30]
+  ------------------
+  812|     23|        is_ipv4 = false;
+  813|     23|        host_family = net_family_ipv6();
+  814|     30|    } else if (data[0] == TOX_TCP_INET6) {
+  ------------------
+  |  |   68|     30|#define TOX_TCP_INET6 138
+  ------------------
+  |  Branch (814:16): [True: 19, False: 11]
+  ------------------
+  815|     19|        if (!tcp_enabled) {
+  ------------------
+  |  Branch (815:13): [True: 1, False: 18]
+  ------------------
+  816|      1|            return -1;
+  817|      1|        }
+  818|       |
+  819|     18|        is_ipv4 = false;
+  820|     18|        host_family = net_family_tcp_ipv6();
+  821|     18|    } else {
+  822|     11|        return -1;
+  823|     11|    }
+  824|       |
+  825|    103|    ipport_reset(ip_port);
+  826|       |
+  827|    103|    if (is_ipv4) {
+  ------------------
+  |  Branch (827:9): [True: 62, False: 41]
+  ------------------
+  828|     62|        const uint32_t size = 1 + SIZE_IP4 + sizeof(uint16_t);
+  ------------------
+  |  |   25|     62|#define SIZE_IP4 4
+  ------------------
+  829|       |
+  830|     62|        if (size > length) {
+  ------------------
+  |  Branch (830:13): [True: 4, False: 58]
+  ------------------
+  831|      4|            return -1;
+  832|      4|        }
+  833|       |
+  834|     58|        ip_port->ip.family = host_family;
+  835|     58|        memcpy(ip_port->ip.ip.v4.uint8, data + 1, SIZE_IP4);
+  ------------------
+  |  |   25|     58|#define SIZE_IP4 4
+  ------------------
+  836|     58|        memcpy(&ip_port->port, data + 1 + SIZE_IP4, sizeof(uint16_t));
+  ------------------
+  |  |   25|     58|#define SIZE_IP4 4
+  ------------------
+  837|     58|        return size;
+  838|     62|    } else {
+  839|     41|        const uint32_t size = 1 + SIZE_IP6 + sizeof(uint16_t);
+  ------------------
+  |  |   26|     41|#define SIZE_IP6 16
+  ------------------
+  840|       |
+  841|     41|        if (size > length) {
+  ------------------
+  |  Branch (841:13): [True: 3, False: 38]
+  ------------------
+  842|      3|            return -1;
+  843|      3|        }
+  844|       |
+  845|     38|        ip_port->ip.family = host_family;
+  846|     38|        memcpy(ip_port->ip.ip.v6.uint8, data + 1, SIZE_IP6);
+  ------------------
+  |  |   26|     38|#define SIZE_IP6 16
+  ------------------
+  847|     38|        memcpy(&ip_port->port, data + 1 + SIZE_IP6, sizeof(uint16_t));
+  ------------------
+  |  |   26|     38|#define SIZE_IP6 16
+  ------------------
+  848|     38|        return size;
+  849|     41|    }
+  850|    103|}
+network.c:bin_pack_ip:
+  727|     76|{
+  728|     76|    if (is_ipv4) {
+  ------------------
+  |  Branch (728:9): [True: 46, False: 30]
+  ------------------
+  729|     46|        return bin_pack_bin_b(bp, ip->ip.v4.uint8, SIZE_IP4);
+  ------------------
+  |  |   25|     46|#define SIZE_IP4 4
+  ------------------
+  730|     46|    } else {
+  731|     30|        return bin_pack_bin_b(bp, ip->ip.v6.uint8, SIZE_IP6);
+  ------------------
+  |  |   26|     30|#define SIZE_IP6 16
+  ------------------
+  732|     30|    }
+  733|     76|}
+
+net_ntohs:
+  606|     76|{
+  607|       |    return ntohs(hostshort);
+  608|     76|}
+
+memzero:
+   99|      2|{
+  100|      2|    if (data == nullptr || data_size == 0) {
+  ------------------
+  |  |   63|      4|#define nullptr NULL
+  ------------------
+  |  Branch (100:9): [True: 0, False: 2]
+  |  Branch (100:28): [True: 0, False: 2]
+  ------------------
+  101|      0|        return;
+  102|      0|    }
+  103|       |
+  104|      2|    memset(data, 0, data_size);
+  105|      2|}
+

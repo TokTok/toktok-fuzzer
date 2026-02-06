@@ -1,0 +1,2601 @@
+_ZN3tox4test15NetworkUniverseC2Ev:
+   48|    340|NetworkUniverse::NetworkUniverse() { }
+_ZN3tox4test15NetworkUniverseD2Ev:
+   49|    340|NetworkUniverse::~NetworkUniverse() { }
+
+_ZNK3tox4test9Fuzz_Data4sizeEv:
+  101|  20.2k|    std::size_t size() const { return size_; }
+_ZN3tox4test9Fuzz_Data8consume1EPKc:
+   63|  7.89k|    Consumer consume1(const char *_Nonnull func) { return Consumer{func, *this}; }
+_ZN3tox4test9Fuzz_Data8ConsumercvT_IhEEv:
+   53|  5.90k|        {
+   54|  5.90k|            if (sizeof(T) > fd.size())
+  ------------------
+  |  Branch (54:17): [True: 0, False: 5.90k]
+  ------------------
+   55|      0|                return T{};
+   56|  5.90k|            const uint8_t *_Nonnull bytes = fd.consume(func, sizeof(T));
+   57|  5.90k|            T val;
+   58|  5.90k|            std::memcpy(&val, bytes, sizeof(T));
+   59|  5.90k|            return val;
+   60|  5.90k|        }
+_ZN3tox4test9Fuzz_Data7consumeEPKcm:
+  107|  12.2k|    {
+  108|  12.2k|        if (count > size_)
+  ------------------
+  |  Branch (108:13): [True: 0, False: 12.2k]
+  ------------------
+  109|      0|            return nullptr;
+  110|  12.2k|        const uint8_t *_Nonnull val = data_;
+  111|  12.2k|        if (FUZZ_DEBUG) {
+  ------------------
+  |  Branch (111:13): [Folded, False: 12.2k]
+  ------------------
+  112|      0|            if (count == 1) {
+  ------------------
+  |  Branch (112:17): [True: 0, False: 0]
+  ------------------
+  113|      0|                std::printf("consume@%zu(%s): %d (0x%02x)\n", pos(), func, val[0], val[0]);
+  114|      0|            } else if (count != 0) {
+  ------------------
+  |  Branch (114:24): [True: 0, False: 0]
+  ------------------
+  115|      0|                std::printf("consume@%zu(%s): %02x..%02x[%zu]\n", pos(), func, val[0],
+  116|      0|                    val[count - 1], count);
+  117|      0|            }
+  118|      0|        }
+  119|  12.2k|        data_ += count;
+  120|  12.2k|        size_ -= count;
+  121|  12.2k|        return val;
+  122|  12.2k|    }
+_ZN3tox4test9Fuzz_Data8ConsumercvT_ItEEv:
+   53|  1.99k|        {
+   54|  1.99k|            if (sizeof(T) > fd.size())
+  ------------------
+  |  Branch (54:17): [True: 0, False: 1.99k]
+  ------------------
+   55|      0|                return T{};
+   56|  1.99k|            const uint8_t *_Nonnull bytes = fd.consume(func, sizeof(T));
+   57|  1.99k|            T val;
+   58|  1.99k|            std::memcpy(&val, bytes, sizeof(T));
+   59|  1.99k|            return val;
+   60|  1.99k|        }
+_ZNK3tox4test9Fuzz_Data4dataEv:
+  103|    105|    const uint8_t *_Nonnull data() const { return data_; }
+_ZNK3tox4test9Fuzz_Data5emptyEv:
+  104|  4.40k|    bool empty() const { return size_ == 0; }
+group_announce_fuzz_test.cc:_ZN3tox4test18fuzz_select_targetIJXadL_ZN12_GLOBAL__N_123TestUnpackAnnouncesListERNS0_9Fuzz_DataEEEXadL_ZNS2_24TestUnpackPublicAnnounceES4_EEXadL_ZNS2_9TestDoGcaES4_EEEEEvPKhm:
+  176|    344|{
+  177|    344|    Fuzz_Data input{data, size};
+  178|       |
+  179|    344|    CONSUME1_OR_RETURN(const uint8_t, selector, input);
+  ------------------
+  |  |  126|    344|    if ((INPUT).size() < sizeof(TYPE)) {      \
+  |  |  ------------------
+  |  |  |  Branch (126:9): [True: 0, False: 344]
+  |  |  ------------------
+  |  |  127|      0|        return;                               \
+  |  |  128|      0|    }                                         \
+  |  |  129|    344|    TYPE NAME = (INPUT).consume1(__func__)
+  ------------------
+  180|    344|    return Fuzz_Target_Selector<Args...>::select(selector, input);
+  181|    344|}
+_ZN3tox4test9Fuzz_DataC2EPKhm:
+   25|    344|        : data_(input_data)
+   26|    344|        , base_(input_data)
+   27|    344|        , size_(input_size)
+   28|    344|    {
+   29|    344|    }
+group_announce_fuzz_test.cc:_ZN3tox4test20Fuzz_Target_SelectorIJXadL_ZN12_GLOBAL__N_123TestUnpackAnnouncesListERNS0_9Fuzz_DataEEEXadL_ZNS2_24TestUnpackPublicAnnounceES4_EEXadL_ZNS2_9TestDoGcaES4_EEEE6selectEhS4_:
+  157|    344|    {
+  158|    344|        if (selector == sizeof...(Args)) {
+  ------------------
+  |  Branch (158:13): [True: 94, False: 250]
+  ------------------
+  159|     94|            return Arg(input);
+  160|     94|        }
+  161|    250|        return Fuzz_Target_Selector<Args...>::select(selector, input);
+  162|    344|    }
+group_announce_fuzz_test.cc:_ZN3tox4test20Fuzz_Target_SelectorIJXadL_ZN12_GLOBAL__N_124TestUnpackPublicAnnounceERNS0_9Fuzz_DataEEEXadL_ZNS2_9TestDoGcaES4_EEEE6selectEhS4_:
+  157|    250|    {
+  158|    250|        if (selector == sizeof...(Args)) {
+  ------------------
+  |  Branch (158:13): [True: 14, False: 236]
+  ------------------
+  159|     14|            return Arg(input);
+  160|     14|        }
+  161|    236|        return Fuzz_Target_Selector<Args...>::select(selector, input);
+  162|    250|    }
+group_announce_fuzz_test.cc:_ZN3tox4test20Fuzz_Target_SelectorIJXadL_ZN12_GLOBAL__N_19TestDoGcaERNS0_9Fuzz_DataEEEEE6selectEhS4_:
+  157|    236|    {
+  158|    236|        if (selector == sizeof...(Args)) {
+  ------------------
+  |  Branch (158:13): [True: 235, False: 1]
+  ------------------
+  159|    235|            return Arg(input);
+  160|    235|        }
+  161|      1|        return Fuzz_Target_Selector<Args...>::select(selector, input);
+  162|    236|    }
+_ZN3tox4test20Fuzz_Target_SelectorIJEE6selectEhRNS0_9Fuzz_DataE:
+  168|      1|    {
+  169|       |        // The selector selected no function, so we do nothing and rely on the
+  170|       |        // fuzzer to come up with a better selector.
+  171|      1|    }
+
+_ZN3tox4test10Simulation5clockEv:
+  155|    603|    FakeClock &clock() { return *clock_; }
+_ZN3tox4test9LogFilterC2Ev:
+   51|    340|    LogFilter() = default;
+
+_ZN3tox4test11ClockSystemD2Ev:
+    5|    340|ClockSystem::~ClockSystem() = default;
+
+_ZN3tox4test11EnvironmentD2Ev:
+    5|    340|Environment::~Environment() = default;
+
+_ZN3tox4test9FakeClockC2Em:
+    6|    340|    : now_ms_(start_time_ms)
+    7|    340|{
+    8|    340|}
+_ZNK3tox4test9FakeClock15current_time_msEv:
+   10|    235|uint64_t FakeClock::current_time_ms() const { return now_ms_; }
+_ZN3tox4test9FakeClock7advanceEm:
+   14|    368|void FakeClock::advance(uint64_t ms) { now_ms_ += ms; }
+
+_ZN3tox4test10FakeMemoryC2Ev:
+   25|    340|FakeMemory::FakeMemory() = default;
+_ZN3tox4test10FakeMemoryD2Ev:
+   26|    340|FakeMemory::~FakeMemory() = default;
+_ZN3tox4test10FakeMemory6mallocEm:
+   29|  1.52k|{
+   30|  1.52k|    bool fail = failure_injector_ && failure_injector_(size);
+  ------------------
+  |  Branch (30:17): [True: 0, False: 1.52k]
+  |  Branch (30:38): [True: 0, False: 0]
+  ------------------
+   31|       |
+   32|  1.52k|    if (observer_) {
+  ------------------
+  |  Branch (32:9): [True: 0, False: 1.52k]
+  ------------------
+   33|      0|        observer_(!fail);
+   34|      0|    }
+   35|       |
+   36|  1.52k|    if (fail) {
+  ------------------
+  |  Branch (36:9): [True: 0, False: 1.52k]
+  ------------------
+   37|      0|        return nullptr;
+   38|      0|    }
+   39|       |
+   40|  1.52k|    void *ptr = std::malloc(size + sizeof(Header));
+   41|  1.52k|    if (!ptr) {
+  ------------------
+  |  Branch (41:9): [True: 0, False: 1.52k]
+  ------------------
+   42|      0|        return nullptr;
+   43|      0|    }
+   44|       |
+   45|  1.52k|    Header *header = static_cast<Header *>(ptr);
+   46|  1.52k|    header->size = size;
+   47|  1.52k|    header->magic = kMagic;
+   48|       |
+   49|  1.52k|    on_allocation(size);
+   50|       |
+   51|  1.52k|    return header + 1;
+   52|  1.52k|}
+_ZN3tox4test10FakeMemory4freeEPv:
+  100|  1.52k|{
+  101|  1.52k|    if (!ptr) {
+  ------------------
+  |  Branch (101:9): [True: 0, False: 1.52k]
+  ------------------
+  102|      0|        return;
+  103|      0|    }
+  104|       |
+  105|  1.52k|    Header *header = static_cast<Header *>(ptr) - 1;
+  106|  1.52k|    if (header->magic != kMagic) {
+  ------------------
+  |  Branch (106:9): [True: 0, False: 1.52k]
+  ------------------
+  107|      0|        if (header->magic == kFreeMagic) {
+  ------------------
+  |  Branch (107:13): [True: 0, False: 0]
+  ------------------
+  108|      0|            std::cerr << "[FakeMemory] free: Double free detected at " << ptr
+  109|      0|                      << " (header=" << header << ")" << std::endl;
+  110|      0|        } else {
+  111|      0|            std::cerr << "[FakeMemory] free: Invalid pointer (wrong magic 0x" << std::hex
+  112|      0|                      << header->magic << ") at " << ptr << " (header=" << header << ")"
+  113|      0|                      << std::endl;
+  114|      0|        }
+  115|      0|        std::abort();
+  116|      0|    }
+  117|       |
+  118|  1.52k|    size_t size = header->size;
+  119|  1.52k|    on_deallocation(size);
+  120|  1.52k|    header->magic = kFreeMagic;  // Mark as free
+  121|  1.52k|    std::free(header);
+  122|  1.52k|}
+_ZN3tox4test10FakeMemory8c_memoryEv:
+  131|    340|struct Memory FakeMemory::c_memory() { return Memory{&kFakeMemoryVtable, this}; }
+_ZN3tox4test10FakeMemory13on_allocationEm:
+  138|  1.52k|{
+  139|  1.52k|    size_t current = current_allocation_.fetch_add(size) + size;
+  140|  1.52k|    size_t max = max_allocation_.load(std::memory_order_relaxed);
+  141|  1.52k|    while (current > max && !max_allocation_.compare_exchange_weak(max, current)) { }
+  ------------------
+  |  Branch (141:12): [True: 1.31k, False: 214]
+  |  Branch (141:29): [True: 0, False: 1.31k]
+  ------------------
+  142|  1.52k|}
+_ZN3tox4test10FakeMemory15on_deallocationEm:
+  144|  1.52k|void FakeMemory::on_deallocation(size_t size) { current_allocation_.fetch_sub(size); }
+fake_memory.cc:_ZNK3tox4test3$_0clEPvj:
+   15|  1.52k|                           uint32_t size) { return static_cast<FakeMemory *>(obj)->malloc(size); },
+fake_memory.cc:_ZNK3tox4test3$_2clEPvS2_:
+   20|  1.52k|    = [](void *_Nonnull obj, void *_Nullable ptr) { static_cast<FakeMemory *>(obj)->free(ptr); },
+
+_ZN3tox4test10FakeRandomC2Em:
+   21|    340|    : rng_(seed)
+   22|    340|{
+   23|    340|}
+
+_ZN3tox4test12MemorySystemD2Ev:
+    5|    340|MemorySystem::~MemorySystem() = default;
+
+_ZN3tox4test12RandomSystemD2Ev:
+    5|    340|RandomSystem::~RandomSystem() = default;
+
+_ZN3tox4test20SimulatedEnvironmentC2Ev:
+    8|    340|    : sim_(std::make_unique<Simulation>())
+    9|    340|    , global_random_(std::make_unique<FakeRandom>(12345))
+   10|    340|    , global_memory_(std::make_unique<FakeMemory>())
+   11|    340|{
+   12|    340|}
+_ZN3tox4test20SimulatedEnvironmentD2Ev:
+   14|    340|SimulatedEnvironment::~SimulatedEnvironment() = default;
+_ZN3tox4test20SimulatedEnvironment10fake_clockEv:
+   32|    603|FakeClock &SimulatedEnvironment::fake_clock() { return sim_->clock(); }
+_ZN3tox4test20SimulatedEnvironment11fake_memoryEv:
+   34|    340|FakeMemory &SimulatedEnvironment::fake_memory() { return *global_memory_; }
+
+_ZN3tox4test10SimulationC2Ev:
+   97|    340|    : clock_(std::make_unique<FakeClock>())
+   98|    340|    , net_(std::make_unique<NetworkUniverse>())
+   99|    340|{
+  100|    340|}
+_ZN3tox4test10SimulationD2Ev:
+  102|    340|Simulation::~Simulation() = default;
+
+cmp_init:
+  837|  2.52k|                                         cmp_writer *write) {
+  838|  2.52k|  ctx->error = CMP_ERROR_NONE;
+  839|  2.52k|  ctx->buf = buf;
+  840|  2.52k|  ctx->read = read;
+  841|  2.52k|  ctx->skip = skip;
+  842|  2.52k|  ctx->write = write;
+  843|  2.52k|}
+
+pack_nodes:
+  421|    787|{
+  422|    787|    const uint32_t size = bin_pack_obj_array_b_size(bin_pack_node_handler, nodes, number, logger);
+  423|    787|    if (!bin_pack_obj_array_b(bin_pack_node_handler, nodes, number, logger, data, length)) {
+  ------------------
+  |  Branch (423:9): [True: 0, False: 787]
+  ------------------
+  424|      0|        return -1;
+  425|      0|    }
+  426|    787|    return size;
+  427|    787|}
+unpack_nodes:
+  431|  2.09k|{
+  432|  2.09k|    uint32_t num = 0;
+  433|  2.09k|    uint32_t len_processed = 0;
+  434|       |
+  435|  2.64k|    while (num < max_num_nodes && len_processed < length) {
+  ------------------
+  |  Branch (435:12): [True: 804, False: 1.84k]
+  |  Branch (435:35): [True: 738, False: 66]
+  ------------------
+  436|    738|        const int ipp_size = unpack_ip_port(&nodes[num].ip_port, data + len_processed, length - len_processed, tcp_enabled);
+  437|       |
+  438|    738|        if (ipp_size == -1) {
+  ------------------
+  |  Branch (438:13): [True: 114, False: 624]
+  ------------------
+  439|    114|            break;
+  440|    114|        }
+  441|       |
+  442|    624|        len_processed += ipp_size;
+  443|       |
+  444|    624|        if (len_processed + CRYPTO_PUBLIC_KEY_SIZE > length) {
+  ------------------
+  |  |   44|    624|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  ------------------
+  |  Branch (444:13): [True: 71, False: 553]
+  ------------------
+  445|     71|            return -1;
+  446|     71|        }
+  447|       |
+  448|    553|        memcpy(nodes[num].public_key, data + len_processed, CRYPTO_PUBLIC_KEY_SIZE);
+  ------------------
+  |  |   44|    553|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  ------------------
+  449|    553|        len_processed += CRYPTO_PUBLIC_KEY_SIZE;
+  ------------------
+  |  |   44|    553|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  ------------------
+  450|    553|        ++num;
+  451|       |
+  452|    553|#ifndef NDEBUG
+  453|    553|        const uint32_t increment = ipp_size + CRYPTO_PUBLIC_KEY_SIZE;
+  ------------------
+  |  |   44|    553|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  ------------------
+  454|    553|        assert(increment == PACKED_NODE_SIZE_IP4 || increment == PACKED_NODE_SIZE_IP6);
+  ------------------
+  |  Branch (454:9): [True: 235, False: 318]
+  |  Branch (454:9): [True: 318, False: 0]
+  ------------------
+  455|    553|#endif /* NDEBUG */
+  456|    553|    }
+  457|       |
+  458|  2.02k|    if (num == 0 && max_num_nodes > 0 && length > 0) {
+  ------------------
+  |  Branch (458:9): [True: 1.46k, False: 553]
+  |  Branch (458:21): [True: 180, False: 1.28k]
+  |  Branch (458:42): [True: 114, False: 66]
+  ------------------
+  459|    114|        return -1;
+  460|    114|    }
+  461|       |
+  462|  1.90k|    if (processed_data_len != nullptr) {
+  ------------------
+  |  |   63|  1.90k|#define nullptr NULL
+  ------------------
+  |  Branch (462:9): [True: 1.90k, False: 0]
+  ------------------
+  463|  1.90k|        *processed_data_len = len_processed;
+  464|  1.90k|    }
+  465|       |
+  466|  1.90k|    return num;
+  467|  2.02k|}
+DHT.c:bin_pack_node_handler:
+  414|  1.04k|{
+  415|  1.04k|    const Node_format *nodes = (const Node_format *)arr;
+  416|  1.04k|    return bin_pack_ip_port(bp, logger, &nodes[index].ip_port)
+  ------------------
+  |  Branch (416:12): [True: 1.04k, False: 0]
+  ------------------
+  417|  1.04k|           && bin_pack_bin_b(bp, nodes[index].public_key, CRYPTO_PUBLIC_KEY_SIZE);
+  ------------------
+  |  |   44|  1.04k|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  ------------------
+  |  Branch (417:15): [True: 1.04k, False: 0]
+  ------------------
+  418|  1.04k|}
+
+bin_pack_obj_size:
+   72|    474|{
+   73|    474|    Bin_Pack bp;
+   74|    474|    bin_pack_init(&bp, nullptr, 0);
+  ------------------
+  |  |   63|    474|#define nullptr NULL
+  ------------------
+   75|    474|    if (!callback(obj, logger, &bp)) {
+  ------------------
+  |  Branch (75:9): [True: 0, False: 474]
+  ------------------
+   76|      0|        return UINT32_MAX;
+   77|      0|    }
+   78|    474|    return bp.bytes_pos;
+   79|    474|}
+bin_pack_obj:
+   82|    474|{
+   83|    474|    Bin_Pack bp;
+   84|    474|    bin_pack_init(&bp, buf, buf_size);
+   85|    474|    return callback(obj, logger, &bp);
+   86|    474|}
+bin_pack_obj_array_b_size:
+   89|    787|{
+   90|    787|    Bin_Pack bp;
+   91|    787|    bin_pack_init(&bp, nullptr, 0);
+  ------------------
+  |  |   63|    787|#define nullptr NULL
+  ------------------
+   92|    787|    if (arr == nullptr) {
+  ------------------
+  |  |   63|    787|#define nullptr NULL
+  ------------------
+  |  Branch (92:9): [True: 0, False: 787]
+  ------------------
+   93|      0|        assert(arr_size == 0);
+  ------------------
+  |  Branch (93:9): [True: 0, False: 0]
+  ------------------
+   94|      0|    }
+   95|  1.31k|    for (uint32_t i = 0; i < arr_size; ++i) {
+  ------------------
+  |  Branch (95:26): [True: 523, False: 787]
+  ------------------
+   96|    523|        if (!callback(arr, i, logger, &bp)) {
+  ------------------
+  |  Branch (96:13): [True: 0, False: 523]
+  ------------------
+   97|      0|            return UINT32_MAX;
+   98|      0|        }
+   99|    523|    }
+  100|    787|    return bp.bytes_pos;
+  101|    787|}
+bin_pack_obj_array_b:
+  104|    787|{
+  105|    787|    Bin_Pack bp;
+  106|    787|    bin_pack_init(&bp, buf, buf_size);
+  107|    787|    if (arr == nullptr) {
+  ------------------
+  |  |   63|    787|#define nullptr NULL
+  ------------------
+  |  Branch (107:9): [True: 0, False: 787]
+  ------------------
+  108|      0|        assert(arr_size == 0);
+  ------------------
+  |  Branch (108:9): [True: 0, False: 0]
+  ------------------
+  109|      0|    }
+  110|  1.31k|    for (uint32_t i = 0; i < arr_size; ++i) {
+  ------------------
+  |  Branch (110:26): [True: 523, False: 787]
+  ------------------
+  111|    523|        if (!callback(arr, i, logger, &bp)) {
+  ------------------
+  |  Branch (111:13): [True: 0, False: 523]
+  ------------------
+  112|      0|            return false;
+  113|      0|        }
+  114|    523|    }
+  115|    787|    return true;
+  116|    787|}
+bin_pack_u08_b:
+  205|  5.98k|{
+  206|  5.98k|    return bp->ctx.write(&bp->ctx, &val, 1) == 1;
+  207|  5.98k|}
+bin_pack_u16_b:
+  210|  1.99k|{
+  211|  1.99k|    return bin_pack_u08_b(bp, (val >> 8) & 0xff)
+  ------------------
+  |  Branch (211:12): [True: 1.99k, False: 0]
+  ------------------
+  212|  1.99k|           && bin_pack_u08_b(bp, val & 0xff);
+  ------------------
+  |  Branch (212:15): [True: 1.99k, False: 0]
+  ------------------
+  213|  1.99k|}
+bin_pack_bin_b:
+  228|  3.04k|{
+  229|  3.04k|    if (length > 0 && data == nullptr) {
+  ------------------
+  |  |   63|  3.04k|#define nullptr NULL
+  ------------------
+  |  Branch (229:9): [True: 3.04k, False: 0]
+  |  Branch (229:23): [True: 0, False: 3.04k]
+  ------------------
+  230|      0|        return false;
+  231|      0|    }
+  232|       |
+  233|  3.04k|    return bp->ctx.write(&bp->ctx, data, length) == length;
+  234|  3.04k|}
+bin_pack.c:bin_pack_init:
+   64|  2.52k|{
+   65|  2.52k|    bp->bytes = buf;
+   66|  2.52k|    bp->bytes_size = buf_size;
+   67|  2.52k|    bp->bytes_pos = 0;
+   68|  2.52k|    cmp_init(&bp->ctx, bp, null_reader, null_skipper, buf_writer);
+   69|  2.52k|}
+bin_pack.c:buf_writer:
+   35|  9.02k|{
+   36|  9.02k|    const uint8_t *const bytes = (const uint8_t *)data;
+   37|       |
+   38|  9.02k|    if (count == 0) {
+  ------------------
+  |  Branch (38:9): [True: 0, False: 9.02k]
+  ------------------
+   39|      0|        return 0;
+   40|      0|    }
+   41|       |
+   42|  9.02k|    if (bytes == nullptr) {
+  ------------------
+  |  |   63|  9.02k|#define nullptr NULL
+  ------------------
+  |  Branch (42:9): [True: 0, False: 9.02k]
+  ------------------
+   43|      0|        return 0;
+   44|      0|    }
+   45|  9.02k|    Bin_Pack *const bp = (Bin_Pack *)ctx->buf;
+   46|  9.02k|    assert(bp != nullptr);
+  ------------------
+  |  Branch (46:5): [True: 9.02k, False: 0]
+  ------------------
+   47|  9.02k|    const uint32_t new_pos = bp->bytes_pos + count;
+   48|  9.02k|    if (new_pos < bp->bytes_pos) {
+  ------------------
+  |  Branch (48:9): [True: 0, False: 9.02k]
+  ------------------
+   49|       |        // 32 bit overflow.
+   50|      0|        return 0;
+   51|      0|    }
+   52|  9.02k|    if (bp->bytes != nullptr) {
+  ------------------
+  |  |   63|  9.02k|#define nullptr NULL
+  ------------------
+  |  Branch (52:9): [True: 4.51k, False: 4.51k]
+  ------------------
+   53|  4.51k|        if (new_pos > bp->bytes_size) {
+  ------------------
+  |  Branch (53:13): [True: 0, False: 4.51k]
+  ------------------
+   54|       |            // Buffer too small.
+   55|      0|            return 0;
+   56|      0|        }
+   57|  4.51k|        memcpy(&bp->bytes[bp->bytes_pos], bytes, count);
+   58|  4.51k|    }
+   59|  9.02k|    bp->bytes_pos += count;
+   60|  9.02k|    return count;
+   61|  9.02k|}
+
+gca_get_announces:
+   62|    909|{
+   63|    909|    if (gc_announces == nullptr || gc_announces_list == nullptr || chat_id == nullptr || max_nodes == 0
+  ------------------
+  |  |   63|  1.81k|#define nullptr NULL
+  ------------------
+                  if (gc_announces == nullptr || gc_announces_list == nullptr || chat_id == nullptr || max_nodes == 0
+  ------------------
+  |  |   63|  1.81k|#define nullptr NULL
+  ------------------
+                  if (gc_announces == nullptr || gc_announces_list == nullptr || chat_id == nullptr || max_nodes == 0
+  ------------------
+  |  |   63|  1.81k|#define nullptr NULL
+  ------------------
+  |  Branch (63:9): [True: 0, False: 909]
+  |  Branch (63:36): [True: 0, False: 909]
+  |  Branch (63:68): [True: 0, False: 909]
+  |  Branch (63:90): [True: 99, False: 810]
+  ------------------
+   64|    810|            || except_public_key == nullptr) {
+  ------------------
+  |  |   63|    810|#define nullptr NULL
+  ------------------
+  |  Branch (64:16): [True: 0, False: 810]
+  ------------------
+   65|     99|        return -1;
+   66|     99|    }
+   67|       |
+   68|    810|    const GC_Announces *announces = get_announces_by_chat_id(gc_announces_list, chat_id);
+   69|       |
+   70|    810|    if (announces == nullptr) {
+  ------------------
+  |  |   63|    810|#define nullptr NULL
+  ------------------
+  |  Branch (70:9): [True: 427, False: 383]
+  ------------------
+   71|    427|        return 0;
+   72|    427|    }
+   73|       |
+   74|    383|    uint16_t added_count = 0;
+   75|       |
+   76|  2.37k|    for (size_t i = 0; i < announces->index && i < GCA_MAX_SAVED_ANNOUNCES_PER_GC && added_count < max_nodes; ++i) {
+  ------------------
+  |  |   29|  4.42k|#define GCA_MAX_SAVED_ANNOUNCES_PER_GC 16
+  ------------------
+  |  Branch (76:24): [True: 2.05k, False: 317]
+  |  Branch (76:48): [True: 1.98k, False: 66]
+  |  Branch (76:86): [True: 1.98k, False: 0]
+  ------------------
+   77|  1.98k|        const size_t index = i % GCA_MAX_SAVED_ANNOUNCES_PER_GC;
+  ------------------
+  |  |   29|  1.98k|#define GCA_MAX_SAVED_ANNOUNCES_PER_GC 16
+  ------------------
+   78|       |
+   79|  1.98k|        if (memcmp(except_public_key, announces->peer_announces[index].base_announce.peer_public_key,
+  ------------------
+  |  Branch (79:13): [True: 200, False: 1.78k]
+  ------------------
+   80|  1.98k|                   ENC_PUBLIC_KEY_SIZE) == 0) {
+  ------------------
+  |  |   85|  1.98k|#define ENC_PUBLIC_KEY_SIZE            CRYPTO_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   44|  1.98k|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  ------------------
+  ------------------
+   81|    200|            continue;
+   82|    200|        }
+   83|       |
+   84|  1.98k|        bool already_added = false;
+   85|       |
+   86|  7.63k|        for (size_t j = 0; j < added_count; ++j) {
+  ------------------
+  |  Branch (86:28): [True: 6.35k, False: 1.28k]
+  ------------------
+   87|  6.35k|            if (memcmp(gc_announces[j].peer_public_key, announces->peer_announces[index].base_announce.peer_public_key,
+  ------------------
+  |  Branch (87:17): [True: 507, False: 5.85k]
+  ------------------
+   88|  6.35k|                       ENC_PUBLIC_KEY_SIZE) == 0) {
+  ------------------
+  |  |   85|  6.35k|#define ENC_PUBLIC_KEY_SIZE            CRYPTO_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   44|  6.35k|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  ------------------
+  ------------------
+   89|    507|                already_added = true;
+   90|    507|                break;
+   91|    507|            }
+   92|  6.35k|        }
+   93|       |
+   94|  1.78k|        if (!already_added) {
+  ------------------
+  |  Branch (94:13): [True: 1.28k, False: 507]
+  ------------------
+   95|  1.28k|            gc_announces[added_count] = announces->peer_announces[index].base_announce;
+   96|  1.28k|            ++added_count;
+   97|  1.28k|        }
+   98|  1.78k|    }
+   99|       |
+  100|    383|    return added_count;
+  101|    810|}
+gca_pack_announce:
+  109|    846|{
+  110|    846|    if (length < GCA_ANNOUNCE_MAX_SIZE) {
+  ------------------
+  |  |   38|    846|#define GCA_ANNOUNCE_MAX_SIZE (ENC_PUBLIC_KEY_SIZE + 1 + 1 + (PACKED_NODE_SIZE_IP6 * 2))
+  |  |  ------------------
+  |  |  |  |   85|    846|#define ENC_PUBLIC_KEY_SIZE            CRYPTO_PUBLIC_KEY_SIZE
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   44|    846|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  |  |  ------------------
+  |  |  ------------------
+  |  |               #define GCA_ANNOUNCE_MAX_SIZE (ENC_PUBLIC_KEY_SIZE + 1 + 1 + (PACKED_NODE_SIZE_IP6 * 2))
+  |  |  ------------------
+  |  |  |  |   75|    846|#define PACKED_NODE_SIZE_IP6 (1 + SIZE_IP6 + sizeof(uint16_t) + CRYPTO_PUBLIC_KEY_SIZE)
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   26|    846|#define SIZE_IP6 16
+  |  |  |  |  ------------------
+  |  |  |  |               #define PACKED_NODE_SIZE_IP6 (1 + SIZE_IP6 + sizeof(uint16_t) + CRYPTO_PUBLIC_KEY_SIZE)
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   44|    846|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  |  Branch (110:9): [True: 4, False: 842]
+  ------------------
+  111|      4|        LOGGER_ERROR(log, "Invalid announce length: %u", length);
+  ------------------
+  |  |   80|      4|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      4|    do {                                                                         \
+  |  |  |  |   70|      4|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      8|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 4, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      4|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      4|        }                                                                        \
+  |  |  |  |   73|      4|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 4]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  112|      4|        return -1;
+  113|      4|    }
+  114|       |
+  115|    842|    if (data == nullptr) {
+  ------------------
+  |  |   63|    842|#define nullptr NULL
+  ------------------
+  |  Branch (115:9): [True: 0, False: 842]
+  ------------------
+  116|      0|        LOGGER_ERROR(log, "data is null");
+  ------------------
+  |  |   80|      0|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 0, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  117|      0|        return -1;
+  118|      0|    }
+  119|       |
+  120|    842|    if (announce == nullptr) {
+  ------------------
+  |  |   63|    842|#define nullptr NULL
+  ------------------
+  |  Branch (120:9): [True: 0, False: 842]
+  ------------------
+  121|      0|        LOGGER_ERROR(log, "announce is null");
+  ------------------
+  |  |   80|      0|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 0, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  122|      0|        return -1;
+  123|      0|    }
+  124|       |
+  125|    842|    uint16_t offset = 0;
+  126|    842|    memcpy(data + offset, announce->peer_public_key, ENC_PUBLIC_KEY_SIZE);
+  ------------------
+  |  |   85|    842|#define ENC_PUBLIC_KEY_SIZE            CRYPTO_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   44|    842|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  ------------------
+  ------------------
+  127|    842|    offset += ENC_PUBLIC_KEY_SIZE;
+  ------------------
+  |  |   85|    842|#define ENC_PUBLIC_KEY_SIZE            CRYPTO_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   44|    842|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  ------------------
+  ------------------
+  128|       |
+  129|    842|    data[offset] = announce->ip_port_is_set ? 1 : 0;
+  ------------------
+  |  Branch (129:20): [True: 474, False: 368]
+  ------------------
+  130|    842|    ++offset;
+  131|       |
+  132|    842|    data[offset] = announce->tcp_relays_count;
+  133|    842|    ++offset;
+  134|       |
+  135|    842|    if (!announce->ip_port_is_set && announce->tcp_relays_count == 0) {
+  ------------------
+  |  Branch (135:9): [True: 368, False: 474]
+  |  Branch (135:38): [True: 55, False: 313]
+  ------------------
+  136|     55|        LOGGER_ERROR(log, "Failed to pack announce: no valid ip_port or tcp relay");
+  ------------------
+  |  |   80|     55|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|     55|    do {                                                                         \
+  |  |  |  |   70|     55|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|    110|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 55, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|     55|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|     55|        }                                                                        \
+  |  |  |  |   73|     55|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 55]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  137|     55|        return -1;
+  138|     55|    }
+  139|       |
+  140|    787|    if (announce->ip_port_is_set) {
+  ------------------
+  |  Branch (140:9): [True: 474, False: 313]
+  ------------------
+  141|    474|        const int ip_port_length = pack_ip_port(log, data + offset, length - offset, &announce->ip_port);
+  142|       |
+  143|    474|        if (ip_port_length == -1) {
+  ------------------
+  |  Branch (143:13): [True: 0, False: 474]
+  ------------------
+  144|      0|            LOGGER_ERROR(log, "Failed to pack ip_port");
+  ------------------
+  |  |   80|      0|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 0, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  145|      0|            return -1;
+  146|      0|        }
+  147|       |
+  148|    474|        offset += ip_port_length;
+  149|    474|    }
+  150|       |
+  151|    787|    const int nodes_length = pack_nodes(log, data + offset, length - offset, announce->tcp_relays,
+  152|    787|                                        announce->tcp_relays_count);
+  153|       |
+  154|    787|    if (nodes_length == -1) {
+  ------------------
+  |  Branch (154:9): [True: 0, False: 787]
+  ------------------
+  155|      0|        LOGGER_ERROR(log, "Failed to pack TCP nodes");
+  ------------------
+  |  |   80|      0|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 0, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  156|      0|        return -1;
+  157|      0|    }
+  158|       |
+  159|    787|    return nodes_length + offset;
+  160|    787|}
+gca_pack_public_announce:
+  228|     10|{
+  229|     10|    if (public_announce == nullptr || data == nullptr || length < CHAT_ID_SIZE) {
+  ------------------
+  |  |   63|     20|#define nullptr NULL
+  ------------------
+                  if (public_announce == nullptr || data == nullptr || length < CHAT_ID_SIZE) {
+  ------------------
+  |  |   63|     20|#define nullptr NULL
+  ------------------
+                  if (public_announce == nullptr || data == nullptr || length < CHAT_ID_SIZE) {
+  ------------------
+  |  |  105|     10|#define CHAT_ID_SIZE                   SIG_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   95|     10|#define SIG_PUBLIC_KEY_SIZE            CRYPTO_SIGN_PUBLIC_KEY_SIZE
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   34|     10|#define CRYPTO_SIGN_PUBLIC_KEY_SIZE    32
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  |  Branch (229:9): [True: 0, False: 10]
+  |  Branch (229:39): [True: 0, False: 10]
+  |  Branch (229:58): [True: 2, False: 8]
+  ------------------
+  230|      2|        return -1;
+  231|      2|    }
+  232|       |
+  233|      8|    memcpy(data, public_announce->chat_public_key, CHAT_ID_SIZE);
+  ------------------
+  |  |  105|      8|#define CHAT_ID_SIZE                   SIG_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   95|      8|#define SIG_PUBLIC_KEY_SIZE            CRYPTO_SIGN_PUBLIC_KEY_SIZE
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   34|      8|#define CRYPTO_SIGN_PUBLIC_KEY_SIZE    32
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  234|       |
+  235|      8|    const int packed_size = gca_pack_announce(log, data + CHAT_ID_SIZE, length - CHAT_ID_SIZE,
+  ------------------
+  |  |  105|      8|#define CHAT_ID_SIZE                   SIG_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   95|      8|#define SIG_PUBLIC_KEY_SIZE            CRYPTO_SIGN_PUBLIC_KEY_SIZE
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   34|      8|#define CRYPTO_SIGN_PUBLIC_KEY_SIZE    32
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+                  const int packed_size = gca_pack_announce(log, data + CHAT_ID_SIZE, length - CHAT_ID_SIZE,
+  ------------------
+  |  |  105|      8|#define CHAT_ID_SIZE                   SIG_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   95|      8|#define SIG_PUBLIC_KEY_SIZE            CRYPTO_SIGN_PUBLIC_KEY_SIZE
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   34|      8|#define CRYPTO_SIGN_PUBLIC_KEY_SIZE    32
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  236|      8|                            &public_announce->base_announce);
+  237|       |
+  238|      8|    if (packed_size < 0) {
+  ------------------
+  |  Branch (238:9): [True: 6, False: 2]
+  ------------------
+  239|      6|        LOGGER_ERROR(log, "Failed to pack public group announce");
+  ------------------
+  |  |   80|      6|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      6|    do {                                                                         \
+  |  |  |  |   70|      6|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|     12|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 6, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      6|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      6|        }                                                                        \
+  |  |  |  |   73|      6|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 6]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  240|      6|        return -1;
+  241|      6|    }
+  242|       |
+  243|      2|    return packed_size + CHAT_ID_SIZE;
+  ------------------
+  |  |  105|      2|#define CHAT_ID_SIZE                   SIG_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   95|      2|#define SIG_PUBLIC_KEY_SIZE            CRYPTO_SIGN_PUBLIC_KEY_SIZE
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   34|      2|#define CRYPTO_SIGN_PUBLIC_KEY_SIZE    32
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  244|      8|}
+gca_unpack_public_announce:
+  248|  1.90k|{
+  249|  1.90k|    if (length < CHAT_ID_SIZE) {
+  ------------------
+  |  |  105|  1.90k|#define CHAT_ID_SIZE                   SIG_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   95|  1.90k|#define SIG_PUBLIC_KEY_SIZE            CRYPTO_SIGN_PUBLIC_KEY_SIZE
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   34|  1.90k|#define CRYPTO_SIGN_PUBLIC_KEY_SIZE    32
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  |  Branch (249:9): [True: 217, False: 1.68k]
+  ------------------
+  250|    217|        LOGGER_ERROR(log, "invalid public announce length: %u", length);
+  ------------------
+  |  |   80|    217|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|    217|    do {                                                                         \
+  |  |  |  |   70|    217|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|    434|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 217, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|    217|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|    217|        }                                                                        \
+  |  |  |  |   73|    217|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 217]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  251|    217|        return -1;
+  252|    217|    }
+  253|       |
+  254|  1.68k|    if (data == nullptr) {
+  ------------------
+  |  |   63|  1.68k|#define nullptr NULL
+  ------------------
+  |  Branch (254:9): [True: 0, False: 1.68k]
+  ------------------
+  255|      0|        LOGGER_ERROR(log, "data is null");
+  ------------------
+  |  |   80|      0|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 0, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  256|      0|        return -1;
+  257|      0|    }
+  258|       |
+  259|  1.68k|    if (public_announce == nullptr) {
+  ------------------
+  |  |   63|  1.68k|#define nullptr NULL
+  ------------------
+  |  Branch (259:9): [True: 0, False: 1.68k]
+  ------------------
+  260|      0|        LOGGER_ERROR(log, "public_announce is null");
+  ------------------
+  |  |   80|      0|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 0, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  261|      0|        return -1;
+  262|      0|    }
+  263|       |
+  264|  1.68k|    memcpy(public_announce->chat_public_key, data, CHAT_ID_SIZE);
+  ------------------
+  |  |  105|  1.68k|#define CHAT_ID_SIZE                   SIG_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   95|  1.68k|#define SIG_PUBLIC_KEY_SIZE            CRYPTO_SIGN_PUBLIC_KEY_SIZE
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   34|  1.68k|#define CRYPTO_SIGN_PUBLIC_KEY_SIZE    32
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  265|       |
+  266|  1.68k|    const int base_announce_size = gca_unpack_announce(log, data + ENC_PUBLIC_KEY_SIZE, length - ENC_PUBLIC_KEY_SIZE,
+  ------------------
+  |  |   85|  1.68k|#define ENC_PUBLIC_KEY_SIZE            CRYPTO_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   44|  1.68k|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  ------------------
+  ------------------
+                  const int base_announce_size = gca_unpack_announce(log, data + ENC_PUBLIC_KEY_SIZE, length - ENC_PUBLIC_KEY_SIZE,
+  ------------------
+  |  |   85|  1.68k|#define ENC_PUBLIC_KEY_SIZE            CRYPTO_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   44|  1.68k|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  ------------------
+  ------------------
+  267|  1.68k|                                   &public_announce->base_announce);
+  268|       |
+  269|  1.68k|    if (base_announce_size == -1) {
+  ------------------
+  |  Branch (269:9): [True: 940, False: 747]
+  ------------------
+  270|    940|        LOGGER_ERROR(log, "Failed to unpack group announce");
+  ------------------
+  |  |   80|    940|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|    940|    do {                                                                         \
+  |  |  |  |   70|    940|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|  1.88k|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 940, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|    940|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|    940|        }                                                                        \
+  |  |  |  |   73|    940|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 940]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  271|    940|        return -1;
+  272|    940|    }
+  273|       |
+  274|    747|    return base_announce_size + CHAT_ID_SIZE;
+  ------------------
+  |  |  105|    747|#define CHAT_ID_SIZE                   SIG_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   95|    747|#define SIG_PUBLIC_KEY_SIZE            CRYPTO_SIGN_PUBLIC_KEY_SIZE
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   34|    747|#define CRYPTO_SIGN_PUBLIC_KEY_SIZE    32
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  275|  1.68k|}
+gca_pack_announces_list:
+  279|     57|{
+  280|     57|    if (data == nullptr) {
+  ------------------
+  |  |   63|     57|#define nullptr NULL
+  ------------------
+  |  Branch (280:9): [True: 0, False: 57]
+  ------------------
+  281|      0|        LOGGER_ERROR(log, "data is null");
+  ------------------
+  |  |   80|      0|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 0, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  282|      0|        return -1;
+  283|      0|    }
+  284|       |
+  285|     57|    if (announces == nullptr) {
+  ------------------
+  |  |   63|     57|#define nullptr NULL
+  ------------------
+  |  Branch (285:9): [True: 0, False: 57]
+  ------------------
+  286|      0|        LOGGER_ERROR(log, "announces is null");
+  ------------------
+  |  |   80|      0|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 0, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  287|      0|        return -1;
+  288|      0|    }
+  289|       |
+  290|     57|    uint16_t offset = 0;
+  291|       |
+  292|    842|    for (size_t i = 0; i < announces_count; ++i) {
+  ------------------
+  |  Branch (292:24): [True: 838, False: 4]
+  ------------------
+  293|    838|        const int packed_length = gca_pack_announce(log, data + offset, length - offset, &announces[i]);
+  294|       |
+  295|    838|        if (packed_length < 0) {
+  ------------------
+  |  Branch (295:13): [True: 53, False: 785]
+  ------------------
+  296|     53|            LOGGER_ERROR(log, "Failed to pack group announce");
+  ------------------
+  |  |   80|     53|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|     53|    do {                                                                         \
+  |  |  |  |   70|     53|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|    106|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 53, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|     53|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|     53|        }                                                                        \
+  |  |  |  |   73|     53|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 53]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  297|     53|            return -1;
+  298|     53|        }
+  299|       |
+  300|    785|        offset += packed_length;
+  301|    785|    }
+  302|       |
+  303|      4|    if (processed != nullptr) {
+  ------------------
+  |  |   63|      4|#define nullptr NULL
+  ------------------
+  |  Branch (303:9): [True: 4, False: 0]
+  ------------------
+  304|      4|        *processed = offset;
+  305|      4|    }
+  306|       |
+  307|      4|    return announces_count;
+  308|     57|}
+gca_unpack_announces_list:
+  312|     92|{
+  313|     92|    if (data == nullptr) {
+  ------------------
+  |  |   63|     92|#define nullptr NULL
+  ------------------
+  |  Branch (313:9): [True: 0, False: 92]
+  ------------------
+  314|      0|        LOGGER_ERROR(log, "data is null");
+  ------------------
+  |  |   80|      0|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 0, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  315|      0|        return -1;
+  316|      0|    }
+  317|       |
+  318|     92|    if (announces == nullptr) {
+  ------------------
+  |  |   63|     92|#define nullptr NULL
+  ------------------
+  |  Branch (318:9): [True: 0, False: 92]
+  ------------------
+  319|      0|        LOGGER_ERROR(log, "announces is null");
+  ------------------
+  |  |   80|      0|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 0, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  320|      0|        return -1;
+  321|      0|    }
+  322|       |
+  323|     92|    uint16_t offset = 0;
+  324|     92|    int announces_count = 0;
+  325|       |
+  326|  1.18k|    for (size_t i = 0; i < max_count && length > offset; ++i) {
+  ------------------
+  |  Branch (326:24): [True: 1.18k, False: 5]
+  |  Branch (326:41): [True: 1.12k, False: 52]
+  ------------------
+  327|  1.12k|        const int unpacked_length = gca_unpack_announce(log, data + offset, length - offset, &announces[i]);
+  328|       |
+  329|  1.12k|        if (unpacked_length == -1) {
+  ------------------
+  |  Branch (329:13): [True: 35, False: 1.09k]
+  ------------------
+  330|     35|            LOGGER_WARNING(log, "Failed to unpack group announce: %d %d", length, offset);
+  ------------------
+  |  |   79|     35|#define LOGGER_WARNING(log, ...) LOGGER_WRITE(log, LOGGER_LEVEL_WARNING, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|     35|    do {                                                                         \
+  |  |  |  |   70|     35|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|     70|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 35, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|     35|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|     35|        }                                                                        \
+  |  |  |  |   73|     35|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 35]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  331|     35|            return -1;
+  332|     35|        }
+  333|       |
+  334|  1.09k|        offset += unpacked_length;
+  335|  1.09k|        ++announces_count;
+  336|  1.09k|    }
+  337|       |
+  338|     57|    return announces_count;
+  339|     92|}
+gca_add_announce:
+  365|    737|{
+  366|    737|    if (gc_announces_list == nullptr || public_announce == nullptr) {
+  ------------------
+  |  |   63|  1.47k|#define nullptr NULL
+  ------------------
+                  if (gc_announces_list == nullptr || public_announce == nullptr) {
+  ------------------
+  |  |   63|    737|#define nullptr NULL
+  ------------------
+  |  Branch (366:9): [True: 0, False: 737]
+  |  Branch (366:41): [True: 0, False: 737]
+  ------------------
+  367|      0|        return nullptr;
+  ------------------
+  |  |   63|      0|#define nullptr NULL
+  ------------------
+  368|      0|    }
+  369|       |
+  370|    737|    GC_Announces *announces = get_announces_by_chat_id(gc_announces_list, public_announce->chat_public_key);
+  371|       |
+  372|       |    // No entry for this chat_id exists so we create one
+  373|    737|    if (announces == nullptr) {
+  ------------------
+  |  |   63|    737|#define nullptr NULL
+  ------------------
+  |  Branch (373:9): [True: 482, False: 255]
+  ------------------
+  374|    482|        announces = gca_new_announces(mem, gc_announces_list, public_announce);
+  375|       |
+  376|    482|        if (announces == nullptr) {
+  ------------------
+  |  |   63|    482|#define nullptr NULL
+  ------------------
+  |  Branch (376:13): [True: 0, False: 482]
+  ------------------
+  377|      0|            return nullptr;
+  ------------------
+  |  |   63|      0|#define nullptr NULL
+  ------------------
+  378|      0|        }
+  379|    482|    }
+  380|       |
+  381|    737|    const uint64_t cur_time = mono_time_get(mono_time);
+  382|       |
+  383|    737|    announces->last_announce_received_timestamp = cur_time;
+  384|       |
+  385|    737|    const uint64_t index = announces->index % GCA_MAX_SAVED_ANNOUNCES_PER_GC;
+  ------------------
+  |  |   29|    737|#define GCA_MAX_SAVED_ANNOUNCES_PER_GC 16
+  ------------------
+  386|       |
+  387|    737|    GC_Peer_Announce *gc_peer_announce = &announces->peer_announces[index];
+  388|       |
+  389|    737|    gc_peer_announce->base_announce = public_announce->base_announce;
+  390|       |
+  391|    737|    gc_peer_announce->timestamp = cur_time;
+  392|       |
+  393|    737|    ++announces->index;
+  394|       |
+  395|    737|    return gc_peer_announce;
+  396|    737|}
+new_gca_list:
+  408|    235|{
+  409|    235|    GC_Announces_List *announces_list = (GC_Announces_List *)mem_alloc(mem, sizeof(GC_Announces_List));
+  410|       |
+  411|    235|    if (announces_list == nullptr) {
+  ------------------
+  |  |   63|    235|#define nullptr NULL
+  ------------------
+  |  Branch (411:9): [True: 0, False: 235]
+  ------------------
+  412|      0|        return nullptr;
+  ------------------
+  |  |   63|      0|#define nullptr NULL
+  ------------------
+  413|      0|    }
+  414|       |
+  415|    235|    announces_list->mem = mem;
+  416|       |
+  417|    235|    return announces_list;
+  418|    235|}
+kill_gca:
+  421|    235|{
+  422|    235|    if (announces_list == nullptr) {
+  ------------------
+  |  |   63|    235|#define nullptr NULL
+  ------------------
+  |  Branch (422:9): [True: 0, False: 235]
+  ------------------
+  423|      0|        return;
+  424|      0|    }
+  425|       |
+  426|    235|    GC_Announces *root = announces_list->root_announces;
+  427|       |
+  428|    470|    while (root != nullptr) {
+  ------------------
+  |  |   63|    470|#define nullptr NULL
+  ------------------
+  |  Branch (428:12): [True: 235, False: 235]
+  ------------------
+  429|    235|        GC_Announces *next = root->next_announce;
+  430|    235|        mem_delete(announces_list->mem, root);
+  431|    235|        root = next;
+  432|    235|    }
+  433|       |
+  434|    235|    mem_delete(announces_list->mem, announces_list);
+  435|    235|}
+do_gca:
+  444|    368|{
+  445|    368|    if (gc_announces_list == nullptr) {
+  ------------------
+  |  |   63|    368|#define nullptr NULL
+  ------------------
+  |  Branch (445:9): [True: 0, False: 368]
+  ------------------
+  446|      0|        return;
+  447|      0|    }
+  448|       |
+  449|    368|    if (!mono_time_is_timeout(mono_time, gc_announces_list->last_timeout_check, GCA_DO_GCA_TIMEOUT)) {
+  ------------------
+  |  |  441|    368|#define GCA_DO_GCA_TIMEOUT 1
+  ------------------
+  |  Branch (449:9): [True: 345, False: 23]
+  ------------------
+  450|    345|        return;
+  451|    345|    }
+  452|       |
+  453|     23|    gc_announces_list->last_timeout_check = mono_time_get(mono_time);
+  454|       |
+  455|     23|    GC_Announces *announces = gc_announces_list->root_announces;
+  456|       |
+  457|    101|    while (announces != nullptr) {
+  ------------------
+  |  |   63|    101|#define nullptr NULL
+  ------------------
+  |  Branch (457:12): [True: 78, False: 23]
+  ------------------
+  458|     78|        if (mono_time_is_timeout(mono_time, announces->last_announce_received_timestamp, GCA_ANNOUNCE_SAVE_TIMEOUT)) {
+  ------------------
+  |  |  438|     78|#define GCA_ANNOUNCE_SAVE_TIMEOUT 30
+  ------------------
+  |  Branch (458:13): [True: 0, False: 78]
+  ------------------
+  459|      0|            GC_Announces *to_delete = announces;
+  460|      0|            announces = announces->next_announce;
+  461|      0|            remove_announces(gc_announces_list, to_delete);
+  462|      0|            continue;
+  463|      0|        }
+  464|       |
+  465|     78|        announces = announces->next_announce;
+  466|     78|    }
+  467|     23|}
+cleanup_gca:
+  470|    656|{
+  471|    656|    if (gc_announces_list == nullptr || chat_id == nullptr) {
+  ------------------
+  |  |   63|  1.31k|#define nullptr NULL
+  ------------------
+                  if (gc_announces_list == nullptr || chat_id == nullptr) {
+  ------------------
+  |  |   63|    656|#define nullptr NULL
+  ------------------
+  |  Branch (471:9): [True: 0, False: 656]
+  |  Branch (471:41): [True: 0, False: 656]
+  ------------------
+  472|      0|        return;
+  473|      0|    }
+  474|       |
+  475|    656|    GC_Announces *announces = get_announces_by_chat_id(gc_announces_list, chat_id);
+  476|       |
+  477|    656|    if (announces != nullptr) {
+  ------------------
+  |  |   63|    656|#define nullptr NULL
+  ------------------
+  |  Branch (477:9): [True: 247, False: 409]
+  ------------------
+  478|    247|        remove_announces(gc_announces_list, announces);
+  479|    247|    }
+  480|    656|}
+group_announce.c:get_announces_by_chat_id:
+   46|  2.20k|{
+   47|  2.20k|    GC_Announces *announces = gc_announces_list->root_announces;
+   48|       |
+   49|  4.36k|    while (announces != nullptr) {
+  ------------------
+  |  |   63|  4.36k|#define nullptr NULL
+  ------------------
+  |  Branch (49:12): [True: 3.05k, False: 1.31k]
+  ------------------
+   50|  3.05k|        if (memcmp(announces->chat_id, chat_id, CHAT_ID_SIZE) == 0) {
+  ------------------
+  |  |  105|  3.05k|#define CHAT_ID_SIZE                   SIG_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   95|  3.05k|#define SIG_PUBLIC_KEY_SIZE            CRYPTO_SIGN_PUBLIC_KEY_SIZE
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   34|  3.05k|#define CRYPTO_SIGN_PUBLIC_KEY_SIZE    32
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  |  Branch (50:13): [True: 885, False: 2.16k]
+  ------------------
+   51|    885|            return announces;
+   52|    885|        }
+   53|       |
+   54|  2.16k|        announces = announces->next_announce;
+   55|  2.16k|    }
+   56|       |
+   57|  1.31k|    return nullptr;
+  ------------------
+  |  |   63|  1.31k|#define nullptr NULL
+  ------------------
+   58|  2.20k|}
+group_announce.c:gca_unpack_announce:
+  169|  2.81k|{
+  170|  2.81k|    if (length < ENC_PUBLIC_KEY_SIZE + 2) {
+  ------------------
+  |  |   85|  2.81k|#define ENC_PUBLIC_KEY_SIZE            CRYPTO_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   44|  2.81k|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  ------------------
+  ------------------
+  |  Branch (170:9): [True: 201, False: 2.61k]
+  ------------------
+  171|    201|        LOGGER_ERROR(log, "Invalid announce length: %u", length);
+  ------------------
+  |  |   80|    201|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|    201|    do {                                                                         \
+  |  |  |  |   70|    201|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|    402|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 201, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|    201|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|    201|        }                                                                        \
+  |  |  |  |   73|    201|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 201]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  172|    201|        return -1;
+  173|    201|    }
+  174|       |
+  175|  2.61k|    if (data == nullptr) {
+  ------------------
+  |  |   63|  2.61k|#define nullptr NULL
+  ------------------
+  |  Branch (175:9): [True: 0, False: 2.61k]
+  ------------------
+  176|      0|        LOGGER_ERROR(log, "data is null");
+  ------------------
+  |  |   80|      0|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 0, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  177|      0|        return -1;
+  178|      0|    }
+  179|       |
+  180|  2.61k|    if (announce == nullptr) {
+  ------------------
+  |  |   63|  2.61k|#define nullptr NULL
+  ------------------
+  |  Branch (180:9): [True: 0, False: 2.61k]
+  ------------------
+  181|      0|        LOGGER_ERROR(log, "announce is null");
+  ------------------
+  |  |   80|      0|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 0, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  182|      0|        return -1;
+  183|      0|    }
+  184|       |
+  185|  2.61k|    uint16_t offset = 0;
+  186|  2.61k|    memcpy(announce->peer_public_key, data + offset, ENC_PUBLIC_KEY_SIZE);
+  ------------------
+  |  |   85|  2.61k|#define ENC_PUBLIC_KEY_SIZE            CRYPTO_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   44|  2.61k|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  ------------------
+  ------------------
+  187|  2.61k|    offset += ENC_PUBLIC_KEY_SIZE;
+  ------------------
+  |  |   85|  2.61k|#define ENC_PUBLIC_KEY_SIZE            CRYPTO_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   44|  2.61k|#define CRYPTO_PUBLIC_KEY_SIZE         32
+  |  |  ------------------
+  ------------------
+  188|       |
+  189|  2.61k|    net_unpack_bool(&data[offset], &announce->ip_port_is_set);
+  190|  2.61k|    ++offset;
+  191|       |
+  192|  2.61k|    announce->tcp_relays_count = data[offset];
+  193|  2.61k|    ++offset;
+  194|       |
+  195|  2.61k|    if (announce->tcp_relays_count > GCA_MAX_ANNOUNCED_TCP_RELAYS) {
+  ------------------
+  |  |   32|  2.61k|#define GCA_MAX_ANNOUNCED_TCP_RELAYS 1
+  ------------------
+  |  Branch (195:9): [True: 66, False: 2.54k]
+  ------------------
+  196|     66|        return -1;
+  197|     66|    }
+  198|       |
+  199|  2.54k|    if (announce->ip_port_is_set) {
+  ------------------
+  |  Branch (199:9): [True: 1.10k, False: 1.44k]
+  ------------------
+  200|  1.10k|        if (length - offset == 0) {
+  ------------------
+  |  Branch (200:13): [True: 194, False: 913]
+  ------------------
+  201|    194|            return -1;
+  202|    194|        }
+  203|       |
+  204|    913|        const int ip_port_length = unpack_ip_port(&announce->ip_port, data + offset, length - offset, false);
+  205|       |
+  206|    913|        if (ip_port_length == -1) {
+  ------------------
+  |  Branch (206:13): [True: 263, False: 650]
+  ------------------
+  207|    263|            LOGGER_ERROR(log, "Failed to unpack ip_port");
+  ------------------
+  |  |   80|    263|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|    263|    do {                                                                         \
+  |  |  |  |   70|    263|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|    526|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 263, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|    263|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|    263|        }                                                                        \
+  |  |  |  |   73|    263|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 263]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  208|    263|            return -1;
+  209|    263|        }
+  210|       |
+  211|    650|        offset += ip_port_length;
+  212|    650|    }
+  213|       |
+  214|  2.09k|    uint16_t nodes_length;
+  215|  2.09k|    const int nodes_count = unpack_nodes(announce->tcp_relays, announce->tcp_relays_count, &nodes_length,
+  216|  2.09k|                                         data + offset, length - offset, true);
+  217|       |
+  218|  2.09k|    if (nodes_count != announce->tcp_relays_count) {
+  ------------------
+  |  Branch (218:9): [True: 251, False: 1.84k]
+  ------------------
+  219|    251|        LOGGER_ERROR(log, "Failed to unpack TCP nodes");
+  ------------------
+  |  |   80|    251|#define LOGGER_ERROR(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_ERROR, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|    251|    do {                                                                         \
+  |  |  |  |   70|    251|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|    502|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [True: 251, Folded]
+  |  |  |  |  ------------------
+  |  |  |  |   71|    251|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|    251|        }                                                                        \
+  |  |  |  |   73|    251|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 251]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  220|    251|        return -1;
+  221|    251|    }
+  222|       |
+  223|  1.84k|    return offset + nodes_length;
+  224|  2.09k|}
+group_announce.c:gca_new_announces:
+  342|    482|{
+  343|    482|    GC_Announces *announces = (GC_Announces *)mem_alloc(mem, sizeof(GC_Announces));
+  344|       |
+  345|    482|    if (announces == nullptr) {
+  ------------------
+  |  |   63|    482|#define nullptr NULL
+  ------------------
+  |  Branch (345:9): [True: 0, False: 482]
+  ------------------
+  346|      0|        return nullptr;
+  ------------------
+  |  |   63|      0|#define nullptr NULL
+  ------------------
+  347|      0|    }
+  348|       |
+  349|    482|    announces->index = 0;
+  350|    482|    announces->prev_announce = nullptr;
+  ------------------
+  |  |   63|    482|#define nullptr NULL
+  ------------------
+  351|       |
+  352|    482|    if (gc_announces_list->root_announces != nullptr) {
+  ------------------
+  |  |   63|    482|#define nullptr NULL
+  ------------------
+  |  Branch (352:9): [True: 283, False: 199]
+  ------------------
+  353|    283|        gc_announces_list->root_announces->prev_announce = announces;
+  354|    283|    }
+  355|       |
+  356|    482|    announces->next_announce = gc_announces_list->root_announces;
+  357|    482|    gc_announces_list->root_announces = announces;
+  358|    482|    memcpy(announces->chat_id, public_announce->chat_public_key, CHAT_ID_SIZE);
+  ------------------
+  |  |  105|    482|#define CHAT_ID_SIZE                   SIG_PUBLIC_KEY_SIZE
+  |  |  ------------------
+  |  |  |  |   95|    482|#define SIG_PUBLIC_KEY_SIZE            CRYPTO_SIGN_PUBLIC_KEY_SIZE
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   34|    482|#define CRYPTO_SIGN_PUBLIC_KEY_SIZE    32
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  359|       |
+  360|    482|    return announces;
+  361|    482|}
+group_announce.c:remove_announces:
+   23|    247|{
+   24|    247|    if (announces == nullptr || gc_announces_list == nullptr) {
+  ------------------
+  |  |   63|    494|#define nullptr NULL
+  ------------------
+                  if (announces == nullptr || gc_announces_list == nullptr) {
+  ------------------
+  |  |   63|    247|#define nullptr NULL
+  ------------------
+  |  Branch (24:9): [True: 0, False: 247]
+  |  Branch (24:33): [True: 0, False: 247]
+  ------------------
+   25|      0|        return;
+   26|      0|    }
+   27|       |
+   28|    247|    if (announces->prev_announce != nullptr) {
+  ------------------
+  |  |   63|    247|#define nullptr NULL
+  ------------------
+  |  Branch (28:9): [True: 82, False: 165]
+  ------------------
+   29|     82|        announces->prev_announce->next_announce = announces->next_announce;
+   30|    165|    } else {
+   31|    165|        gc_announces_list->root_announces = announces->next_announce;
+   32|    165|    }
+   33|       |
+   34|    247|    if (announces->next_announce != nullptr) {
+  ------------------
+  |  |   63|    247|#define nullptr NULL
+  ------------------
+  |  Branch (34:9): [True: 124, False: 123]
+  ------------------
+   35|    124|        announces->next_announce->prev_announce = announces->prev_announce;
+   36|    124|    }
+   37|       |
+   38|    247|    mem_delete(gc_announces_list->mem, announces);
+   39|    247|}
+
+LLVMFuzzerTestOneInput:
+  125|    344|{
+  126|    344|    tox::test::fuzz_select_target<TestUnpackAnnouncesList, TestUnpackPublicAnnounce, TestDoGca>(
+  127|    344|        data, size);
+  128|    344|    return 0;
+  129|    344|}
+group_announce_fuzz_test.cc:_ZN12_GLOBAL__N_123TestUnpackAnnouncesListERN3tox4test9Fuzz_DataE:
+   19|     94|{
+   20|     94|    CONSUME1_OR_RETURN(const std::uint8_t, max_count, input);
+  ------------------
+  |  |  126|     94|    if ((INPUT).size() < sizeof(TYPE)) {      \
+  |  |  ------------------
+  |  |  |  Branch (126:9): [True: 1, False: 93]
+  |  |  ------------------
+  |  |  127|      1|        return;                               \
+  |  |  128|      1|    }                                         \
+  |  |  129|     94|    TYPE NAME = (INPUT).consume1(__func__)
+  ------------------
+   21|       |    // Always allocate at least something to avoid passing nullptr to functions below.
+   22|     93|    std::vector<GC_Announce> announces(max_count + 1);
+   23|       |
+   24|       |    // TODO(iphydf): How do we know the packed size?
+   25|     93|    CONSUME1_OR_RETURN(const std::uint16_t, packed_size, input);
+  ------------------
+  |  |  126|     93|    if ((INPUT).size() < sizeof(TYPE)) {      \
+  |  |  ------------------
+  |  |  |  Branch (126:9): [True: 1, False: 92]
+  |  |  ------------------
+  |  |  127|      1|        return;                               \
+  |  |  128|      1|    }                                         \
+  |  |  129|     93|    TYPE NAME = (INPUT).consume1(__func__)
+  ------------------
+   26|       |
+   27|     92|    SimulatedEnvironment env;
+   28|     92|    auto c_mem = env.fake_memory().c_memory();
+   29|     92|    Logger *logger = logger_new(&c_mem);
+   30|     92|    if (gca_unpack_announces_list(logger, input.data(), input.size(), announces.data(), max_count)
+  ------------------
+  |  Branch (30:9): [True: 57, False: 35]
+  ------------------
+   31|     92|        != -1) {
+   32|       |        // Always allocate at least something to avoid passing nullptr to functions below.
+   33|     57|        std::vector<std::uint8_t> packed(packed_size + 1);
+   34|     57|        std::size_t processed;
+   35|     57|        gca_pack_announces_list(
+   36|     57|            logger, packed.data(), packed_size, announces.data(), max_count, &processed);
+   37|     57|    }
+   38|     92|    logger_kill(logger);
+   39|     92|}
+group_announce_fuzz_test.cc:_ZN12_GLOBAL__N_124TestUnpackPublicAnnounceERN3tox4test9Fuzz_DataE:
+   42|     14|{
+   43|     14|    GC_Public_Announce public_announce;
+   44|       |
+   45|       |    // TODO(iphydf): How do we know the packed size?
+   46|     14|    CONSUME1_OR_RETURN(const std::uint16_t, packed_size, input);
+  ------------------
+  |  |  126|     14|    if ((INPUT).size() < sizeof(TYPE)) {      \
+  |  |  ------------------
+  |  |  |  Branch (126:9): [True: 1, False: 13]
+  |  |  ------------------
+  |  |  127|      1|        return;                               \
+  |  |  128|      1|    }                                         \
+  |  |  129|     14|    TYPE NAME = (INPUT).consume1(__func__)
+  ------------------
+   47|       |
+   48|     13|    SimulatedEnvironment env;
+   49|     13|    auto c_mem = env.fake_memory().c_memory();
+   50|     13|    Logger *logger = logger_new(&c_mem);
+   51|     13|    if (gca_unpack_public_announce(logger, input.data(), input.size(), &public_announce) != -1) {
+  ------------------
+  |  Branch (51:9): [True: 10, False: 3]
+  ------------------
+   52|       |        // Always allocate at least something to avoid passing nullptr to functions below.
+   53|     10|        std::vector<std::uint8_t> packed(packed_size + 1);
+   54|     10|        gca_pack_public_announce(logger, packed.data(), packed_size, &public_announce);
+   55|     10|    }
+   56|     13|    logger_kill(logger);
+   57|     13|}
+group_announce_fuzz_test.cc:_ZN12_GLOBAL__N_19TestDoGcaERN3tox4test9Fuzz_DataE:
+   60|    235|{
+   61|    235|    SimulatedEnvironment env;
+   62|    235|    auto c_mem = env.fake_memory().c_memory();
+   63|    235|    std::unique_ptr<Logger, void (*)(Logger *)> logger(logger_new(&c_mem), logger_kill);
+   64|       |
+   65|    235|    std::unique_ptr<Mono_Time, std::function<void(Mono_Time *)>> mono_time(
+   66|    235|        mono_time_new(
+   67|    235|            &c_mem,
+   68|    235|            [](void *_Nullable user_data) -> std::uint64_t {
+   69|    235|                return static_cast<FakeClock *>(user_data)->current_time_ms();
+   70|    235|            },
+   71|    235|            &env.fake_clock()),
+   72|    235|        [c_mem](Mono_Time *ptr) { mono_time_free(&c_mem, ptr); });
+   73|    235|    assert(mono_time != nullptr);
+  ------------------
+  |  Branch (73:5): [True: 235, False: 0]
+  ------------------
+   74|       |
+   75|    235|    std::unique_ptr<GC_Announces_List, std::function<void(GC_Announces_List *)>> gca(
+   76|    235|        new_gca_list(&c_mem), [](GC_Announces_List *ptr) { kill_gca(ptr); });
+   77|    235|    assert(gca != nullptr);
+  ------------------
+  |  Branch (77:5): [True: 235, False: 0]
+  ------------------
+   78|       |
+   79|  4.40k|    while (!input.empty()) {
+  ------------------
+  |  Branch (79:12): [True: 4.17k, False: 222]
+  ------------------
+   80|  4.17k|        CONSUME1_OR_RETURN(const std::uint8_t, choice, input);
+  ------------------
+  |  |  126|  4.17k|    if ((INPUT).size() < sizeof(TYPE)) {      \
+  |  |  ------------------
+  |  |  |  Branch (126:9): [True: 0, False: 4.17k]
+  |  |  ------------------
+  |  |  127|      0|        return;                               \
+  |  |  128|      0|    }                                         \
+  |  |  129|  4.17k|    TYPE NAME = (INPUT).consume1(__func__)
+  ------------------
+   81|  4.17k|        switch (choice) {
+  ------------------
+  |  Branch (81:17): [True: 3.83k, False: 341]
+  ------------------
+   82|  1.89k|        case 0: {
+  ------------------
+  |  Branch (82:9): [True: 1.89k, False: 2.28k]
+  ------------------
+   83|       |            // Add an announce.
+   84|  1.89k|            CONSUME1_OR_RETURN(const std::uint16_t, length, input);
+  ------------------
+  |  |  126|  1.89k|    if ((INPUT).size() < sizeof(TYPE)) {      \
+  |  |  ------------------
+  |  |  |  Branch (126:9): [True: 1, False: 1.89k]
+  |  |  ------------------
+  |  |  127|      1|        return;                               \
+  |  |  128|      1|    }                                         \
+  |  |  129|  1.89k|    TYPE NAME = (INPUT).consume1(__func__)
+  ------------------
+   85|  1.89k|            CONSUME_OR_RETURN(const std::uint8_t *data, input, length);
+  ------------------
+  |  |  138|  1.89k|    if ((INPUT).size() < (SIZE)) {           \
+  |  |  ------------------
+  |  |  |  Branch (138:9): [True: 1, False: 1.89k]
+  |  |  ------------------
+  |  |  139|      1|        return;                              \
+  |  |  140|      1|    }                                        \
+  |  |  141|  1.89k|    DECL = (INPUT).consume(__func__, (SIZE))
+  ------------------
+   86|  1.89k|            GC_Public_Announce public_announce;
+   87|  1.89k|            if (gca_unpack_public_announce(logger.get(), data, length, &public_announce) != -1) {
+  ------------------
+  |  Branch (87:17): [True: 737, False: 1.15k]
+  ------------------
+   88|    737|                gca_add_announce(&c_mem, mono_time.get(), gca.get(), &public_announce);
+   89|    737|            }
+   90|  1.89k|            break;
+   91|  1.89k|        }
+   92|    369|        case 1: {
+  ------------------
+  |  Branch (92:9): [True: 369, False: 3.80k]
+  ------------------
+   93|       |            // Advance the time by a number of tox_iteration_intervals.
+   94|    369|            CONSUME1_OR_RETURN(const std::uint8_t, iterations, input);
+  ------------------
+  |  |  126|    369|    if ((INPUT).size() < sizeof(TYPE)) {      \
+  |  |  ------------------
+  |  |  |  Branch (126:9): [True: 1, False: 368]
+  |  |  ------------------
+  |  |  127|      1|        return;                               \
+  |  |  128|      1|    }                                         \
+  |  |  129|    369|    TYPE NAME = (INPUT).consume1(__func__)
+  ------------------
+   95|    368|            env.fake_clock().advance(iterations * 20);
+   96|       |            // Do an iteration.
+   97|    368|            do_gca(mono_time.get(), gca.get());
+   98|    368|            break;
+   99|    369|        }
+  100|    918|        case 2: {
+  ------------------
+  |  Branch (100:9): [True: 918, False: 3.26k]
+  ------------------
+  101|       |            // Get announces.
+  102|    918|            CONSUME1_OR_RETURN(const std::uint8_t, max_nodes, input);
+  ------------------
+  |  |  126|    918|    if ((INPUT).size() < sizeof(TYPE)) {      \
+  |  |  ------------------
+  |  |  |  Branch (126:9): [True: 1, False: 917]
+  |  |  ------------------
+  |  |  127|      1|        return;                               \
+  |  |  128|      1|    }                                         \
+  |  |  129|    918|    TYPE NAME = (INPUT).consume1(__func__)
+  ------------------
+  103|       |            // Always allocate at least something to avoid passing nullptr to functions below.
+  104|    917|            std::vector<GC_Announce> gc_announces(max_nodes + 1);
+  105|    917|            CONSUME_OR_RETURN(const std::uint8_t *chat_id, input, CHAT_ID_SIZE);
+  ------------------
+  |  |  138|    917|    if ((INPUT).size() < (SIZE)) {           \
+  |  |  ------------------
+  |  |  |  Branch (138:9): [True: 7, False: 910]
+  |  |  ------------------
+  |  |  139|      7|        return;                              \
+  |  |  140|      7|    }                                        \
+  |  |  141|    917|    DECL = (INPUT).consume(__func__, (SIZE))
+  ------------------
+  106|    910|            CONSUME_OR_RETURN(const std::uint8_t *except_public_key, input, ENC_PUBLIC_KEY_SIZE);
+  ------------------
+  |  |  138|    910|    if ((INPUT).size() < (SIZE)) {           \
+  |  |  ------------------
+  |  |  |  Branch (138:9): [True: 1, False: 909]
+  |  |  ------------------
+  |  |  139|      1|        return;                              \
+  |  |  140|      1|    }                                        \
+  |  |  141|    910|    DECL = (INPUT).consume(__func__, (SIZE))
+  ------------------
+  107|    909|            gca_get_announces(
+  108|    909|                gca.get(), gc_announces.data(), max_nodes, chat_id, except_public_key);
+  109|    909|            break;
+  110|    910|        }
+  111|    657|        case 3: {
+  ------------------
+  |  Branch (111:9): [True: 657, False: 3.52k]
+  ------------------
+  112|       |            // Remove a chat.
+  113|    657|            CONSUME_OR_RETURN(const std::uint8_t *chat_id, input, CHAT_ID_SIZE);
+  ------------------
+  |  |  138|    657|    if ((INPUT).size() < (SIZE)) {           \
+  |  |  ------------------
+  |  |  |  Branch (138:9): [True: 1, False: 656]
+  |  |  ------------------
+  |  |  139|      1|        return;                              \
+  |  |  140|      1|    }                                        \
+  |  |  141|    657|    DECL = (INPUT).consume(__func__, (SIZE))
+  ------------------
+  114|    656|            cleanup_gca(gca.get(), chat_id);
+  115|    656|            break;
+  116|    657|        }
+  117|  4.17k|        }
+  118|  4.17k|    }
+  119|    235|}
+group_announce_fuzz_test.cc:_ZZN12_GLOBAL__N_19TestDoGcaERN3tox4test9Fuzz_DataEENK3$_2clEPv:
+   68|    235|            [](void *_Nullable user_data) -> std::uint64_t {
+   69|    235|                return static_cast<FakeClock *>(user_data)->current_time_ms();
+   70|    235|            },
+group_announce_fuzz_test.cc:_ZZN12_GLOBAL__N_19TestDoGcaERN3tox4test9Fuzz_DataEENK3$_0clEP9Mono_Time:
+   72|    235|        [c_mem](Mono_Time *ptr) { mono_time_free(&c_mem, ptr); });
+group_announce_fuzz_test.cc:_ZZN12_GLOBAL__N_19TestDoGcaERN3tox4test9Fuzz_DataEENK3$_1clEP17GC_Announces_List:
+   76|    235|        new_gca_list(&c_mem), [](GC_Announces_List *ptr) { kill_gca(ptr); });
+
+logger_new:
+   33|    340|{
+   34|    340|    Logger *log = (Logger *)mem_alloc(mem, sizeof(Logger));
+   35|       |
+   36|    340|    if (log == nullptr) {
+  ------------------
+  |  |   63|    340|#define nullptr NULL
+  ------------------
+  |  Branch (36:9): [True: 0, False: 340]
+  ------------------
+   37|      0|        return nullptr;
+  ------------------
+  |  |   63|      0|#define nullptr NULL
+  ------------------
+   38|      0|    }
+   39|       |
+   40|    340|    log->mem = mem;
+   41|       |
+   42|    340|    return log;
+   43|    340|}
+logger_kill:
+   46|    340|{
+   47|    340|    if (log == nullptr) {
+  ------------------
+  |  |   63|    340|#define nullptr NULL
+  ------------------
+  |  Branch (47:9): [True: 0, False: 340]
+  ------------------
+   48|      0|        return;
+   49|      0|    }
+   50|       |
+   51|    340|    mem_delete(log->mem, log);
+   52|    340|}
+logger_write:
+   64|  2.02k|{
+   65|  2.02k|    if (log == nullptr) {
+  ------------------
+  |  |   63|  2.02k|#define nullptr NULL
+  ------------------
+  |  Branch (65:9): [True: 0, False: 2.02k]
+  ------------------
+   66|      0|        return;
+   67|      0|    }
+   68|       |
+   69|  2.02k|    if (log->callback == nullptr) {
+  ------------------
+  |  |   63|  2.02k|#define nullptr NULL
+  ------------------
+  |  Branch (69:9): [True: 2.02k, False: 0]
+  ------------------
+   70|  2.02k|        return;
+   71|  2.02k|    }
+   72|       |
+   73|       |    // Only pass the file name, not the entire file path, for privacy reasons.
+   74|       |    // The full path may contain PII of the person compiling toxcore (their
+   75|       |    // username and directory layout).
+   76|      0|    const char *filename = strrchr(file, '/');
+   77|      0|    if (filename != nullptr) {
+  ------------------
+  |  |   63|      0|#define nullptr NULL
+  ------------------
+  |  Branch (77:9): [True: 0, False: 0]
+  ------------------
+   78|      0|        file = &filename[1];
+   79|      0|    }
+   80|       |#if defined(_WIN32) || defined(__CYGWIN__)
+   81|       |    // On Windows, the path separator *may* be a backslash, so we look for that
+   82|       |    // one too.
+   83|       |    const char *windows_filename = strrchr(file, '\\');
+   84|       |    file = windows_filename != nullptr ? windows_filename + 1 : file;
+   85|       |#endif /* WIN32 */
+   86|       |
+   87|       |    // Format message
+   88|      0|    char msg[1024];
+   89|      0|    va_list args;
+   90|      0|    va_start(args, format);
+   91|      0|    vsnprintf(msg, sizeof(msg), format, args);
+   92|      0|    va_end(args);
+   93|       |
+   94|      0|    log->callback(log->context, level, file, line, func, msg, log->userdata);
+   95|      0|}
+
+mem_balloc:
+   13|  1.52k|{
+   14|  1.52k|    void *const ptr = mem->funcs->malloc_callback(mem->user_data, size);
+   15|  1.52k|    return ptr;
+   16|  1.52k|}
+mem_alloc:
+   25|  1.52k|{
+   26|  1.52k|    void *const ptr = mem_balloc(mem, size);
+   27|  1.52k|    if (ptr != nullptr) {
+  ------------------
+  |  |   63|  1.52k|#define nullptr NULL
+  ------------------
+  |  Branch (27:9): [True: 1.52k, False: 0]
+  ------------------
+   28|  1.52k|        memset(ptr, 0, size);
+   29|  1.52k|    }
+   30|  1.52k|    return ptr;
+   31|  1.52k|}
+mem_delete:
+   58|  1.52k|{
+   59|  1.52k|    mem->funcs->dealloc_callback(mem->user_data, ptr);
+   60|  1.52k|}
+
+mono_time_new:
+  111|    235|{
+  112|    235|    Mono_Time *mono_time = (Mono_Time *)mem_alloc(mem, sizeof(Mono_Time));
+  113|       |
+  114|    235|    if (mono_time == nullptr) {
+  ------------------
+  |  |   63|    235|#define nullptr NULL
+  ------------------
+  |  Branch (114:9): [True: 0, False: 235]
+  ------------------
+  115|      0|        return nullptr;
+  ------------------
+  |  |   63|      0|#define nullptr NULL
+  ------------------
+  116|      0|    }
+  117|       |
+  118|    235|#ifndef ESP_PLATFORM
+  119|    235|    pthread_rwlock_t *const rwlock = (pthread_rwlock_t *)mem_alloc(mem, sizeof(pthread_rwlock_t));
+  120|       |
+  121|    235|    if (rwlock == nullptr) {
+  ------------------
+  |  |   63|    235|#define nullptr NULL
+  ------------------
+  |  Branch (121:9): [True: 0, False: 235]
+  ------------------
+  122|      0|        mem_delete(mem, mono_time);
+  123|      0|        return nullptr;
+  ------------------
+  |  |   63|      0|#define nullptr NULL
+  ------------------
+  124|      0|    }
+  125|       |
+  126|    235|    if (pthread_rwlock_init(rwlock, nullptr) != 0) {
+  ------------------
+  |  |   63|    235|#define nullptr NULL
+  ------------------
+  |  Branch (126:9): [True: 0, False: 235]
+  ------------------
+  127|      0|        mem_delete(mem, rwlock);
+  128|      0|        mem_delete(mem, mono_time);
+  129|      0|        return nullptr;
+  ------------------
+  |  |   63|      0|#define nullptr NULL
+  ------------------
+  130|      0|    }
+  131|       |
+  132|    235|    mono_time->time_update_lock = rwlock;
+  133|    235|#endif /* ESP_PLATFORM */
+  134|       |
+  135|    235|    mono_time_set_current_time_callback(mono_time, current_time_callback, user_data);
+  136|       |
+  137|    235|    mono_time->cur_time = 0;
+  138|    235|#ifdef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION
+  139|       |    // Maximum reproducibility. Never return time = 0.
+  140|    235|    mono_time->base_time = 1000000000;
+  141|       |#else
+  142|       |    // Never return time = 0 in case time() returns 0 (e.g. on microcontrollers
+  143|       |    // without battery-powered RTC or ones where NTP didn't initialise it yet).
+  144|       |    mono_time->base_time = max_u64(1, (uint64_t)time(nullptr)) * UINT64_C(1000) - current_time_monotonic(mono_time);
+  145|       |#endif /* FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION */
+  146|       |
+  147|    235|    mono_time_update(mono_time);
+  148|       |
+  149|    235|    return mono_time;
+  150|    235|}
+mono_time_free:
+  153|    235|{
+  154|    235|    if (mono_time == nullptr) {
+  ------------------
+  |  |   63|    235|#define nullptr NULL
+  ------------------
+  |  Branch (154:9): [True: 0, False: 235]
+  ------------------
+  155|      0|        return;
+  156|      0|    }
+  157|    235|#ifndef ESP_PLATFORM
+  158|    235|    pthread_rwlock_destroy(mono_time->time_update_lock);
+  159|    235|    mem_delete(mem, mono_time->time_update_lock);
+  160|    235|#endif /* ESP_PLATFORM */
+  161|    235|    mem_delete(mem, mono_time);
+  162|    235|}
+mono_time_update:
+  165|    235|{
+  166|    235|    const uint64_t cur_time =
+  167|    235|        mono_time->base_time + mono_time->current_time_callback(mono_time->user_data);
+  168|       |
+  169|    235|#ifndef ESP_PLATFORM
+  170|    235|    pthread_rwlock_wrlock(mono_time->time_update_lock);
+  171|    235|#endif /* ESP_PLATFORM */
+  172|    235|    mono_time->cur_time = cur_time;
+  173|    235|#ifndef ESP_PLATFORM
+  174|    235|    pthread_rwlock_unlock(mono_time->time_update_lock);
+  175|    235|#endif /* ESP_PLATFORM */
+  176|    235|}
+mono_time_get_ms:
+  179|  1.20k|{
+  180|       |#if !defined(ESP_PLATFORM) && !defined(FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION)
+  181|       |    // Fuzzing is only single thread for now, no locking needed */
+  182|       |    pthread_rwlock_rdlock(mono_time->time_update_lock);
+  183|       |#endif /* !ESP_PLATFORM */
+  184|  1.20k|    const uint64_t cur_time = mono_time->cur_time;
+  185|       |#if !defined(ESP_PLATFORM) && !defined(FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION)
+  186|       |    pthread_rwlock_unlock(mono_time->time_update_lock);
+  187|       |#endif /* !ESP_PLATFORM */
+  188|  1.20k|    return cur_time;
+  189|  1.20k|}
+mono_time_get:
+  192|  1.20k|{
+  193|       |    return mono_time_get_ms(mono_time) / UINT64_C(1000);
+  194|  1.20k|}
+mono_time_is_timeout:
+  197|    446|{
+  198|    446|    return timestamp + timeout <= mono_time_get(mono_time);
+  199|    446|}
+mono_time_set_current_time_callback:
+  203|    235|{
+  204|    235|    if (current_time_callback == nullptr) {
+  ------------------
+  |  |   63|    235|#define nullptr NULL
+  ------------------
+  |  Branch (204:9): [True: 0, False: 235]
+  ------------------
+  205|      0|        mono_time->current_time_callback = current_time_monotonic_default;
+  206|      0|        mono_time->user_data = mono_time;
+  207|    235|    } else {
+  208|    235|        mono_time->current_time_callback = current_time_callback;
+  209|    235|        mono_time->user_data = user_data;
+  210|    235|    }
+  211|    235|}
+
+net_unpack_bool:
+  129|  2.61k|{
+  130|  2.61k|    *v = bytes[0] != 0;
+  131|  2.61k|    return 1;
+  132|  2.61k|}
+net_family_ipv4:
+  180|    493|{
+  181|    493|    return family_ipv4;
+  182|    493|}
+net_family_ipv6:
+  185|    471|{
+  186|    471|    return family_ipv6;
+  187|    471|}
+net_family_tcp_ipv4:
+  200|    172|{
+  201|    172|    return family_tcp_ipv4;
+  202|    172|}
+net_family_tcp_ipv6:
+  205|    283|{
+  206|    283|    return family_tcp_ipv6;
+  207|    283|}
+net_family_is_ipv4:
+  225|  1.99k|{
+  226|  1.99k|    return family.value == family_ipv4.value;
+  227|  1.99k|}
+net_family_is_ipv6:
+  230|  1.26k|{
+  231|  1.26k|    return family.value == family_ipv6.value;
+  232|  1.26k|}
+net_family_is_tcp_ipv4:
+  245|  1.45k|{
+  246|  1.45k|    return family.value == family_tcp_ipv4.value;
+  247|  1.45k|}
+net_family_is_tcp_ipv6:
+  250|    548|{
+  251|    548|    return family.value == family_tcp_ipv6.value;
+  252|    548|}
+
+ipport_reset:
+  647|  1.41k|{
+  648|  1.41k|    if (ipport == nullptr) {
+  ------------------
+  |  |   63|  1.41k|#define nullptr NULL
+  ------------------
+  |  Branch (648:9): [True: 0, False: 1.41k]
+  ------------------
+  649|      0|        return;
+  650|      0|    }
+  651|       |
+  652|  1.41k|    *ipport = empty_ip_port;
+  653|  1.41k|}
+bin_pack_ip_port:
+  740|  1.99k|{
+  741|  1.99k|    bool is_ipv4;
+  742|  1.99k|    uint8_t family;
+  743|       |
+  744|  1.99k|    if (net_family_is_ipv4(ip_port->ip.family)) {
+  ------------------
+  |  Branch (744:9): [True: 538, False: 1.45k]
+  ------------------
+  745|       |        // TODO(irungentoo): use functions to convert endianness
+  746|    538|        is_ipv4 = true;
+  747|    538|        family = TOX_AF_INET;
+  ------------------
+  |  |   65|    538|#define TOX_AF_INET 2
+  ------------------
+  748|  1.45k|    } else if (net_family_is_tcp_ipv4(ip_port->ip.family)) {
+  ------------------
+  |  Branch (748:16): [True: 194, False: 1.26k]
+  ------------------
+  749|    194|        is_ipv4 = true;
+  750|    194|        family = TOX_TCP_INET;
+  ------------------
+  |  |   67|    194|#define TOX_TCP_INET 130
+  ------------------
+  751|  1.26k|    } else if (net_family_is_ipv6(ip_port->ip.family)) {
+  ------------------
+  |  Branch (751:16): [True: 714, False: 548]
+  ------------------
+  752|    714|        is_ipv4 = false;
+  753|    714|        family = TOX_AF_INET6;
+  ------------------
+  |  |   66|    714|#define TOX_AF_INET6 10
+  ------------------
+  754|    714|    } else if (net_family_is_tcp_ipv6(ip_port->ip.family)) {
+  ------------------
+  |  Branch (754:16): [True: 548, False: 0]
+  ------------------
+  755|    548|        is_ipv4 = false;
+  756|    548|        family = TOX_TCP_INET6;
+  ------------------
+  |  |   68|    548|#define TOX_TCP_INET6 138
+  ------------------
+  757|    548|    } else {
+  758|      0|        Ip_Ntoa ip_str;
+  759|       |        // TODO(iphydf): Find out why we're trying to pack invalid IPs, stop
+  760|       |        // doing that, and turn this into an error.
+  761|      0|        LOGGER_TRACE(logger, "cannot pack invalid IP: %s", net_ip_ntoa(&ip_port->ip, &ip_str));
+  ------------------
+  |  |   76|      0|#define LOGGER_TRACE(log, ...)   LOGGER_WRITE(log, LOGGER_LEVEL_TRACE, __VA_ARGS__)
+  |  |  ------------------
+  |  |  |  |   69|      0|    do {                                                                         \
+  |  |  |  |   70|      0|        if (level >= MIN_LOGGER_LEVEL) {                                         \
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   22|      0|#define MIN_LOGGER_LEVEL LOGGER_LEVEL_INFO
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (70:13): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  |  |   71|      0|            logger_write(log, level, __FILE__, __LINE__, __func__, __VA_ARGS__); \
+  |  |  |  |   72|      0|        }                                                                        \
+  |  |  |  |   73|      0|    } while (0)
+  |  |  |  |  ------------------
+  |  |  |  |  |  Branch (73:14): [Folded, False: 0]
+  |  |  |  |  ------------------
+  |  |  ------------------
+  ------------------
+  762|      0|        return false;
+  763|      0|    }
+  764|       |
+  765|  1.99k|    return bin_pack_u08_b(bp, family)
+  ------------------
+  |  Branch (765:12): [True: 1.99k, False: 0]
+  ------------------
+  766|  1.99k|           && bin_pack_ip(bp, &ip_port->ip, is_ipv4)
+  ------------------
+  |  Branch (766:15): [True: 1.99k, False: 0]
+  ------------------
+  767|  1.99k|           && bin_pack_u16_b(bp, net_ntohs(ip_port->port));
+  ------------------
+  |  Branch (767:15): [True: 1.99k, False: 0]
+  ------------------
+  768|  1.99k|}
+pack_ip_port:
+  777|    474|{
+  778|    474|    const uint32_t size = bin_pack_obj_size(bin_pack_ip_port_handler, ip_port, logger);
+  779|       |
+  780|    474|    if (size > length) {
+  ------------------
+  |  Branch (780:9): [True: 0, False: 474]
+  ------------------
+  781|      0|        return -1;
+  782|      0|    }
+  783|       |
+  784|    474|    if (!bin_pack_obj(bin_pack_ip_port_handler, ip_port, logger, data, length)) {
+  ------------------
+  |  Branch (784:9): [True: 0, False: 474]
+  ------------------
+  785|      0|        return -1;
+  786|      0|    }
+  787|       |
+  788|    474|    assert(size < INT_MAX);
+  ------------------
+  |  Branch (788:5): [True: 474, False: 0]
+  ------------------
+  789|    474|    return (int)size;
+  790|    474|}
+unpack_ip_port:
+  793|  1.65k|{
+  794|  1.65k|    if (data == nullptr) {
+  ------------------
+  |  |   63|  1.65k|#define nullptr NULL
+  ------------------
+  |  Branch (794:9): [True: 0, False: 1.65k]
+  ------------------
+  795|      0|        return -1;
+  796|      0|    }
+  797|       |
+  798|  1.65k|    bool is_ipv4;
+  799|  1.65k|    Family host_family;
+  800|       |
+  801|  1.65k|    if (data[0] == TOX_AF_INET) {
+  ------------------
+  |  |   65|  1.65k|#define TOX_AF_INET 2
+  ------------------
+  |  Branch (801:9): [True: 493, False: 1.15k]
+  ------------------
+  802|    493|        is_ipv4 = true;
+  803|    493|        host_family = net_family_ipv4();
+  804|  1.15k|    } else if (data[0] == TOX_TCP_INET) {
+  ------------------
+  |  |   67|  1.15k|#define TOX_TCP_INET 130
+  ------------------
+  |  Branch (804:16): [True: 238, False: 920]
+  ------------------
+  805|    238|        if (!tcp_enabled) {
+  ------------------
+  |  Branch (805:13): [True: 66, False: 172]
+  ------------------
+  806|     66|            return -1;
+  807|     66|        }
+  808|       |
+  809|    172|        is_ipv4 = true;
+  810|    172|        host_family = net_family_tcp_ipv4();
+  811|    920|    } else if (data[0] == TOX_AF_INET6) {
+  ------------------
+  |  |   66|    920|#define TOX_AF_INET6 10
+  ------------------
+  |  Branch (811:16): [True: 471, False: 449]
+  ------------------
+  812|    471|        is_ipv4 = false;
+  813|    471|        host_family = net_family_ipv6();
+  814|    471|    } else if (data[0] == TOX_TCP_INET6) {
+  ------------------
+  |  |   68|    449|#define TOX_TCP_INET6 138
+  ------------------
+  |  Branch (814:16): [True: 349, False: 100]
+  ------------------
+  815|    349|        if (!tcp_enabled) {
+  ------------------
+  |  Branch (815:13): [True: 66, False: 283]
+  ------------------
+  816|     66|            return -1;
+  817|     66|        }
+  818|       |
+  819|    283|        is_ipv4 = false;
+  820|    283|        host_family = net_family_tcp_ipv6();
+  821|    283|    } else {
+  822|    100|        return -1;
+  823|    100|    }
+  824|       |
+  825|  1.41k|    ipport_reset(ip_port);
+  826|       |
+  827|  1.41k|    if (is_ipv4) {
+  ------------------
+  |  Branch (827:9): [True: 665, False: 754]
+  ------------------
+  828|    665|        const uint32_t size = 1 + SIZE_IP4 + sizeof(uint16_t);
+  ------------------
+  |  |   25|    665|#define SIZE_IP4 4
+  ------------------
+  829|       |
+  830|    665|        if (size > length) {
+  ------------------
+  |  Branch (830:13): [True: 72, False: 593]
+  ------------------
+  831|     72|            return -1;
+  832|     72|        }
+  833|       |
+  834|    593|        ip_port->ip.family = host_family;
+  835|    593|        memcpy(ip_port->ip.ip.v4.uint8, data + 1, SIZE_IP4);
+  ------------------
+  |  |   25|    593|#define SIZE_IP4 4
+  ------------------
+  836|    593|        memcpy(&ip_port->port, data + 1 + SIZE_IP4, sizeof(uint16_t));
+  ------------------
+  |  |   25|    593|#define SIZE_IP4 4
+  ------------------
+  837|    593|        return size;
+  838|    754|    } else {
+  839|    754|        const uint32_t size = 1 + SIZE_IP6 + sizeof(uint16_t);
+  ------------------
+  |  |   26|    754|#define SIZE_IP6 16
+  ------------------
+  840|       |
+  841|    754|        if (size > length) {
+  ------------------
+  |  Branch (841:13): [True: 73, False: 681]
+  ------------------
+  842|     73|            return -1;
+  843|     73|        }
+  844|       |
+  845|    681|        ip_port->ip.family = host_family;
+  846|    681|        memcpy(ip_port->ip.ip.v6.uint8, data + 1, SIZE_IP6);
+  ------------------
+  |  |   26|    681|#define SIZE_IP6 16
+  ------------------
+  847|    681|        memcpy(&ip_port->port, data + 1 + SIZE_IP6, sizeof(uint16_t));
+  ------------------
+  |  |   26|    681|#define SIZE_IP6 16
+  ------------------
+  848|    681|        return size;
+  849|    754|    }
+  850|  1.41k|}
+network.c:bin_pack_ip:
+  727|  1.99k|{
+  728|  1.99k|    if (is_ipv4) {
+  ------------------
+  |  Branch (728:9): [True: 732, False: 1.26k]
+  ------------------
+  729|    732|        return bin_pack_bin_b(bp, ip->ip.v4.uint8, SIZE_IP4);
+  ------------------
+  |  |   25|    732|#define SIZE_IP4 4
+  ------------------
+  730|  1.26k|    } else {
+  731|  1.26k|        return bin_pack_bin_b(bp, ip->ip.v6.uint8, SIZE_IP6);
+  ------------------
+  |  |   26|  1.26k|#define SIZE_IP6 16
+  ------------------
+  732|  1.26k|    }
+  733|  1.99k|}
+network.c:bin_pack_ip_port_handler:
+  771|    948|{
+  772|    948|    const IP_Port *ip_port = (const IP_Port *)obj;
+  773|    948|    return bin_pack_ip_port(bp, logger, ip_port);
+  774|    948|}
+
+net_ntohs:
+  606|  1.99k|{
+  607|       |    return ntohs(hostshort);
+  608|  1.99k|}
+
